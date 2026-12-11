@@ -1,0 +1,14 @@
+import "server-only";
+
+import { signUpProcedure } from "@/server/api/routers/sign-up";
+import { createTRPCRouter } from "@/server/api/trpc";
+
+/**
+ * Procedure names become URL paths under `/api/v1`, so `"sign-up"` is served
+ * at `POST /api/v1/sign-up`, as the spec requires.
+ */
+export const appRouter = createTRPCRouter({
+  "sign-up": signUpProcedure,
+});
+
+export type AppRouter = typeof appRouter;
