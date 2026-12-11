@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { CircleAlert } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { TextField } from "@/components/form/text-field";
@@ -23,6 +24,7 @@ const SUCCESS_PATH = "/auth/sign-up/success";
 
 export function SignUpForm() {
   const router = useRouter();
+  const [showPasswords, setShowPasswords] = useState(false);
   const trpc = useTRPC();
 
   const form = useForm<SignUpFormValues, unknown, SignUpFormOutput>({
@@ -119,7 +121,7 @@ export function SignUpForm() {
           name="password"
           label="Senha"
           required
-          type="password"
+          type={showPasswords ? "text" : "password"}
           autoComplete="new-password"
           description={`Mínimo de ${PASSWORD_MIN_LENGTH} caracteres.`}
         />
@@ -129,9 +131,22 @@ export function SignUpForm() {
           name="passwordConfirmation"
           label="Confirmar senha"
           required
-          type="password"
+          type={showPasswords ? "text" : "password"}
           autoComplete="new-password"
         />
+
+        {/* Lets people check what they typed before sending (NBR 17225
+            5.9.11). A native checkbox, wrapped by its label so the whole
+            44px-high row is the target (NBR 17225 5.8.6). */}
+        <label className="-mt-2 flex min-h-11 w-fit cursor-pointer items-center gap-3 text-sm font-medium text-foreground">
+          <input
+            type="checkbox"
+            checked={showPasswords}
+            onChange={(event) => setShowPasswords(event.target.checked)}
+            className="size-5 cursor-pointer accent-primary"
+          />
+          Mostrar senhas
+        </label>
 
         <Button
           type="submit"
