@@ -138,6 +138,13 @@ export function SignUpForm() {
         >
           {isBusy ? "Criando conta…" : "Criar conta"}
         </Button>
+
+        {/* Status message (NBR 17225 5.13.8, WCAG 4.1.3): announces the
+            submission without moving focus. It stays in the DOM so screen
+            readers notice when its text changes. */}
+        <output aria-live="polite" className="sr-only">
+          {signUp.isPending ? "Criando conta…" : ""}
+        </output>
       </FieldGroup>
     </form>
   );
