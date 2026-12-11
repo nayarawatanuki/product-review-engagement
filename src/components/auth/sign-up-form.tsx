@@ -82,7 +82,11 @@ export function SignUpForm() {
           </Alert>
         )}
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        {/* Related fields are grouped programmatically, as they are visually
+            (NBR 17225 5.9.6). The legend is for screen readers only: the
+            labels already name each field on screen. */}
+        <fieldset className="grid min-w-0 gap-5 sm:grid-cols-2">
+          <legend className="sr-only">Nome completo</legend>
           <TextField
             control={form.control}
             name="firstName"
@@ -97,7 +101,7 @@ export function SignUpForm() {
             required
             autoComplete="family-name"
           />
-        </div>
+        </fieldset>
 
         <TextField
           control={form.control}
