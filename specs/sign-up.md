@@ -31,7 +31,6 @@ Para criar uma conta na plataforma, a pessoa informa os seguintes dados:
     6. `active`: boolean (padrão `true`)
     7. `email`: text
     8. `password`: text (hashed)
-    9. `salt`: text
 4. A requisição deve ser um `POST` para `/api/v1/sign-up` e receber os dados como JSON no `body`
 5. Caso tudo dê certo retornar `201` ou erros de acordo com a validação:
     1. `400`: Má formatação de dados
