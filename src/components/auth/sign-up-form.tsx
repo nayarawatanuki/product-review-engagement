@@ -114,6 +114,7 @@ export function SignUpForm() {
           autoComplete="email"
           autoCapitalize="none"
           spellCheck={false}
+          description="Você usará este e-mail para acessar a plataforma."
         />
 
         <TextField
