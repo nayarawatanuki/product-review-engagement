@@ -5,21 +5,27 @@ import { siteConfig } from "@/config/site";
 import { Logo } from "./logo";
 
 /**
- * Brand showcase for the auth screens (large viewports only). The product
- * preview cards are illustrative, so they are hidden from assistive technology.
+ * Brand showcase for the auth screens (large viewports only). It is
+ * complementary content, so it comes after <main> in the DOM and is moved to
+ * the left only visually (`lg:order-first`): screen readers reach the form
+ * first. The product preview cards are illustrative, so they are hidden from
+ * assistive technology.
  */
 export function BrandPanel() {
   return (
-    <section
-      aria-label={`Sobre a ${siteConfig.name}`}
-      className="relative m-3 hidden overflow-hidden rounded-[2rem] bg-linear-to-br from-accent via-secondary to-[oklch(0.94_0.04_350)] p-12 lg:flex lg:flex-col"
+    <aside
+      aria-labelledby="brand-panel-title"
+      className="relative m-3 hidden overflow-hidden rounded-[2rem] bg-linear-to-br from-accent via-secondary to-[oklch(0.94_0.04_350)] p-12 lg:order-first lg:flex lg:flex-col"
     >
       <Logo className="relative" />
 
       <div className="relative mt-auto max-w-md">
-        <p className="font-heading text-4xl leading-tight font-medium text-foreground xl:text-5xl">
+        <h2
+          id="brand-panel-title"
+          className="font-heading text-4xl leading-tight font-medium text-foreground xl:text-5xl"
+        >
           Avalie produtos e veja o que a comunidade pensa.
-        </p>
+        </h2>
         <p className="mt-4 text-base text-muted-foreground">
           {siteConfig.description}
         </p>
@@ -56,6 +62,6 @@ export function BrandPanel() {
           </div>
         </div>
       </div>
-    </section>
+    </aside>
   );
 }
