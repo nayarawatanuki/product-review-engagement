@@ -14,23 +14,14 @@ export function BrandPanel() {
       aria-label={`Sobre a ${siteConfig.name}`}
       className="relative m-3 hidden overflow-hidden rounded-[2rem] bg-linear-to-br from-accent via-secondary to-[oklch(0.94_0.04_350)] p-12 lg:flex lg:flex-col"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-16 size-80 rounded-full bg-white/60 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 -left-20 size-96 rounded-full bg-white/50 blur-3xl"
-      />
-
       <Logo className="relative" />
 
       <div className="relative mt-auto max-w-md">
         <p className="font-heading text-4xl leading-tight font-medium text-foreground xl:text-5xl">
-          Opiniões sinceras, escolhas mais bonitas.
+          Avalie produtos e veja o que a comunidade pensa.
         </p>
         <p className="mt-4 text-base text-muted-foreground">
-          {siteConfig.tagline}
+          {siteConfig.description}
         </p>
       </div>
 
