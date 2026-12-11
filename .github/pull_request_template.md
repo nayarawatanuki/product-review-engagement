@@ -1,4 +1,4 @@
-<!-- Title: the squash commit message, in Conventional Commits (e.g. feat(auth): add sign-in page). -->
+<!-- Title: becomes the merge commit title on main, in Conventional Commits (e.g. feat(auth): add sign-in page). -->
 
 ## 🌷 What changed
 
