@@ -12,7 +12,7 @@ export function BrandPanel() {
   return (
     <section
       aria-label={`Sobre a ${siteConfig.name}`}
-      className="relative m-3 hidden overflow-hidden rounded-[2rem] bg-linear-to-br from-accent via-secondary to-[oklch(0.9_0.06_350)] p-12 lg:flex lg:flex-col"
+      className="relative m-3 hidden overflow-hidden rounded-[2rem] bg-linear-to-br from-accent via-secondary to-[oklch(0.94_0.04_350)] p-12 lg:flex lg:flex-col"
     >
       <div
         aria-hidden="true"
