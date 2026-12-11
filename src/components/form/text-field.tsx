@@ -28,7 +28,8 @@ type TextFieldProps<TValues extends FieldValues, TContext, TOutput> = {
 /**
  * Labeled input bound to React Hook Form. The description and the error are
  * linked to the input with `aria-describedby`, so screen readers read them
- * together with the label.
+ * together with the label. Pass `required` to expose the field as mandatory
+ * (the form uses `noValidate`, so the browser does not show its own bubbles).
  */
 export function TextField<TValues extends FieldValues, TContext, TOutput>({
   control,

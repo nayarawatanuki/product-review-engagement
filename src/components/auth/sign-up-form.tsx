@@ -87,12 +87,14 @@ export function SignUpForm() {
             control={form.control}
             name="firstName"
             label="Nome"
+            required
             autoComplete="given-name"
           />
           <TextField
             control={form.control}
             name="lastName"
             label="Sobrenome"
+            required
             autoComplete="family-name"
           />
         </div>
@@ -101,6 +103,7 @@ export function SignUpForm() {
           control={form.control}
           name="email"
           label="E-mail"
+          required
           type="email"
           autoComplete="email"
           autoCapitalize="none"
@@ -111,6 +114,7 @@ export function SignUpForm() {
           control={form.control}
           name="password"
           label="Senha"
+          required
           type="password"
           autoComplete="new-password"
           description={`Mínimo de ${PASSWORD_MIN_LENGTH} caracteres.`}
@@ -120,6 +124,7 @@ export function SignUpForm() {
           control={form.control}
           name="passwordConfirmation"
           label="Confirmar senha"
+          required
           type="password"
           autoComplete="new-password"
         />

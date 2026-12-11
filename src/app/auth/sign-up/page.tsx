@@ -14,7 +14,8 @@ export default function SignUpPage() {
           Criar conta
         </h1>
         <p className="mt-2 text-base text-muted-foreground">
-          Preencha os campos abaixo para criar sua conta.
+          Preencha os campos abaixo para criar sua conta. Todos são
+          obrigatórios.
         </p>
       </header>
       <SignUpForm />
