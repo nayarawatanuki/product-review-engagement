@@ -11,6 +11,9 @@
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-fraunces);
+  /* NBR 17225 5.12.1: text blocks need a line height of at least 1.5. */
+  --text-xs--line-height: 1.5;
+  --text-sm--line-height: 1.5;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
