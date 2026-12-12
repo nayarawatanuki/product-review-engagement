@@ -7,9 +7,37 @@ Identidade visual da **Laço**: delicada, minimalista e profissional, no estilo 
 
 - Os tokens ficam em `src/styles/theme.css`, a fonte única do visual. Componentes usam as classes do Tailwind ligadas a esses tokens (`bg-primary`, `text-muted-foreground`, `border-input`…) e nunca cores soltas.
 - Ao alterar um token, confira o contraste de novo:
-    - Texto: no mínimo 4.5:1 (WCAG 1.4.3)
+    - Texto: no mínimo 7:1; texto grande (a partir de 24px, ou 18,66px em negrito) no mínimo 4,5:1 (WCAG 1.4.6, NBR 5.11.2). Vale também sobre o degradê do painel, medido no ponto mais escuro.
+    - Estados de hover e foco não podem reduzir o contraste: o hover do botão principal escurece (`--primary-hover`), nunca clareia.
     - Bordas de componentes interativos (campos, botões com contorno) e indicador de foco: no mínimo 3:1 (WCAG 1.4.11). Use `border-input` para elas; `border-border` é só para divisórias decorativas.
 - O vermelho de erro (`--destructive`) tem matiz diferente do rosa da marca. As mensagens de erro também trazem ícone e texto, para não depender só da cor (WCAG 1.4.1).
+
+
+## ♿ Acessibilidade
+
+Referências obrigatórias, em **todos os níveis**: **WCAG 2.2 A, AA e AAA** e a **ABNT NBR 17225:2025** (Acessibilidade em conteúdo e aplicações web), incluindo os requisitos e as recomendações. Qualquer exceção é registrada aqui, com o motivo.
+
+Como o projeto atende a pontos que já aparecem nas telas:
+
+- **Estrutura (NBR 5.3, 5.4, 5.13.6):** um único `h1` por página; o painel da marca é um `aside` com `h2` próprio e vem depois do `main` no código, então o leitor de tela chega primeiro ao formulário. A posição à esquerda é só visual.
+- **Formulários (NBR 5.9):**
+    - Campos obrigatórios avisados em texto antes do envio e marcados com `required`.
+    - Campos relacionados (nome e sobrenome) agrupados num `fieldset`.
+    - Ajuda contextual onde ela evita dúvida (e-mail, senha).
+    - "Mostrar senhas" permite conferir o que foi digitado antes do envio.
+    - Erros dizem o que está errado e como corrigir, junto ao campo.
+- **Mensagens de status (NBR 5.13.8):** estados como "Criando conta…" são anunciados por uma região `aria-live`, sem mover o foco.
+- **Área de acionamento (NBR 5.8.6):** todo elemento interativo tem no mínimo 44 × 44px. Em caixas de seleção, o rótulo envolve o campo e forma o alvo.
+- **Texto (NBR 5.12):**
+    - Entrelinha mínima de 1,5. O tema já define isso para `text-xs` e `text-sm`.
+    - Blocos de texto alinhados à esquerda; nada de texto centralizado.
+    - Linhas de no máximo 80 caracteres.
+    - Sem abreviações: escreva "por exemplo", não "ex.".
+- **Espaçamento e zoom (NBR 5.10.4 e 5.12.7):** nada é cortado nem gera rolagem horizontal com o espaçamento de texto ampliado, em 320px de largura ou com zoom de 200%.
+- **Movimento (NBR 5.15.2):** com "reduzir movimento" ativado no sistema, transições e animações são desligadas.
+- **Idioma (NBR 5.13.3):** todo texto visível está em pt-BR, inclusive a página 404, que substitui a padrão do Next.
+
+**Validação:** antes de cada entrega, rode o axe-core com as tags `wcag2a`, `wcag2aa`, `wcag2aaa`, `wcag21*`, `wcag22*` e `best-practice` em todas as páginas e estados (vazio, com erros, enviando). Depois, confira à mão o que ele não consegue medir, como texto sobre degradê.
 
 
 ## ✍️ Tipografia
@@ -38,6 +66,8 @@ Tom corporativo: claro, objetivo e sem margem para ambiguidade. Sem gírias, exc
 
 ## 🧩 Componentes
 
-- Base: shadcn/ui (`src/components/ui`), mantido como o CLI gera. Única exceção: a variante `outline` do `button.tsx` usa `border-input` em vez de `border-border`, para a borda atingir 3:1. Ao atualizar o componente pelo CLI, reaplique essa troca.
+- Base: shadcn/ui (`src/components/ui`), mantido como o CLI gera. Exceções no `button.tsx`, que devem ser reaplicadas se o componente for atualizado pelo CLI:
+    - A variante `outline` usa `border-input` em vez de `border-border`, para a borda atingir 3:1.
+    - A variante `default` usa `hover:bg-primary-hover` em vez de `hover:bg-primary/80`, para o hover não reduzir o contraste do texto.
 - Personalização da marca: `src/components/brand` (logo, laço e painel da marca).
 - O nome e os textos da marca ficam em `src/config/site.ts`.

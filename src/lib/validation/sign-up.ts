@@ -33,7 +33,7 @@ export const signUpInputSchema = z.object({
       EMAIL_MAX_LENGTH,
       `O e-mail deve ter no máximo ${EMAIL_MAX_LENGTH} caracteres.`,
     )
-    .pipe(z.email("Informe um e-mail válido (ex.: nome@empresa.com).")),
+    .pipe(z.email("Informe um e-mail válido, por exemplo: nome@empresa.com.")),
   password: z
     .string()
     .min(1, "Informe sua senha.")

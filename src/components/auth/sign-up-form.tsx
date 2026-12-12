@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { CircleAlert } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { TextField } from "@/components/form/text-field";
@@ -23,6 +24,7 @@ const SUCCESS_PATH = "/auth/sign-up/success";
 
 export function SignUpForm() {
   const router = useRouter();
+  const [showPasswords, setShowPasswords] = useState(false);
   const trpc = useTRPC();
 
   const form = useForm<SignUpFormValues, unknown, SignUpFormOutput>({
@@ -82,36 +84,45 @@ export function SignUpForm() {
           </Alert>
         )}
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        {/* Related fields are grouped programmatically, as they are visually
+            (NBR 17225 5.9.6). The legend is for screen readers only: the
+            labels already name each field on screen. */}
+        <fieldset className="grid min-w-0 gap-5 sm:grid-cols-2">
+          <legend className="sr-only">Nome completo</legend>
           <TextField
             control={form.control}
             name="firstName"
             label="Nome"
+            required
             autoComplete="given-name"
           />
           <TextField
             control={form.control}
             name="lastName"
             label="Sobrenome"
+            required
             autoComplete="family-name"
           />
-        </div>
+        </fieldset>
 
         <TextField
           control={form.control}
           name="email"
           label="E-mail"
+          required
           type="email"
           autoComplete="email"
           autoCapitalize="none"
           spellCheck={false}
+          description="Você usará este e-mail para acessar a plataforma."
         />
 
         <TextField
           control={form.control}
           name="password"
           label="Senha"
-          type="password"
+          required
+          type={showPasswords ? "text" : "password"}
           autoComplete="new-password"
           description={`Mínimo de ${PASSWORD_MIN_LENGTH} caracteres.`}
         />
@@ -120,9 +131,23 @@ export function SignUpForm() {
           control={form.control}
           name="passwordConfirmation"
           label="Confirmar senha"
-          type="password"
+          required
+          type={showPasswords ? "text" : "password"}
           autoComplete="new-password"
         />
+
+        {/* Lets people check what they typed before sending (NBR 17225
+            5.9.11). A native checkbox, wrapped by its label so the whole
+            44px-high row is the target (NBR 17225 5.8.6). */}
+        <label className="-mt-2 flex min-h-11 w-fit cursor-pointer items-center gap-3 text-sm font-medium text-foreground">
+          <input
+            type="checkbox"
+            checked={showPasswords}
+            onChange={(event) => setShowPasswords(event.target.checked)}
+            className="size-5 cursor-pointer accent-primary"
+          />
+          Mostrar senhas
+        </label>
 
         <Button
           type="submit"
@@ -133,6 +158,13 @@ export function SignUpForm() {
         >
           {isBusy ? "Criando conta…" : "Criar conta"}
         </Button>
+
+        {/* Status message (NBR 17225 5.13.8, WCAG 4.1.3): announces the
+            submission without moving focus. It stays in the DOM so screen
+            readers notice when its text changes. */}
+        <output aria-live="polite" className="sr-only">
+          {signUp.isPending ? "Criando conta…" : ""}
+        </output>
       </FieldGroup>
     </form>
   );
