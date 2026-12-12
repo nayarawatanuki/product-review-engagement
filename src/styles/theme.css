@@ -1,0 +1,56 @@
+/*
+ * Laço theme — the single source of the brand look (see docs/DESIGN.md).
+ * Warm off-white, deep rose and blush; minimal, Pinterest/Notion-like.
+ * Every text pair meets WCAG AA (≥ 4.5:1); input borders and the focus
+ * indicator meet WCAG 1.4.11 (≥ 3:1). Re-check contrast when changing a value.
+ */
+
+:root {
+  /* Brand palette — warm off-white, deep rose and blush. Every text pair meets
+     WCAG AA (≥ 4.5:1); input borders and focus rings meet 1.4.11 (≥ 3:1). */
+  --background: oklch(0.985 0.006 350);
+  --foreground: oklch(0.24 0.03 350);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.03 350);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.03 350);
+  --primary: oklch(0.53 0.17 358);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.96 0.02 350);
+  --secondary-foreground: oklch(0.38 0.1 355);
+  --muted: oklch(0.96 0.015 350);
+  --muted-foreground: oklch(0.5 0.035 350);
+  --accent: oklch(0.95 0.03 350);
+  --accent-foreground: oklch(0.38 0.1 355);
+  /* Red-orange, far enough from the rose primary; errors also carry an icon. */
+  --destructive: oklch(0.52 0.2 30);
+  --border: oklch(0.92 0.02 350);
+  --input: oklch(0.62 0.04 350);
+  --ring: oklch(0.53 0.17 358);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.875rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+/*
+ * Keyboard focus ("Tab"): one themed indicator for every interactive element.
+ * The offset keeps it from touching the element, and the auth layout keeps a
+ * minimum gutter so it never touches the window edge either. Unlayered on
+ * purpose: it must win over utility classes such as `outline-none`.
+ */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+  box-shadow: none;
+}
