@@ -64,11 +64,11 @@ React.js, Next.js, React Hook Form, shadcn/ui, Tailwind CSS, Supabase, tRPC, Bun
 
 ## 🧪 Critérios de aceitação
 
-- [ ] A página de cadastro está disponível em `/auth/sign-up`.
-- [ ] O formulário valida os dados informados.
-- [ ] A plataforma envia os dados à API e recebe uma resposta.
-- [ ] Quando um campo estiver inválido, o formulário exibe uma mensagem em texto junto ao campo, explica o que corrigir e associa a mensagem ao campo para leitores de tela. A cor pode reforçar a indicação.
-- [ ] Após criar a conta com sucesso, a página redireciona para `/auth/sign-up/success`.
+- [x] A página de cadastro está disponível em `/auth/sign-up`.
+- [x] O formulário valida os dados informados.
+- [x] A plataforma envia os dados à API e recebe uma resposta.
+- [x] Quando um campo estiver inválido, o formulário exibe uma mensagem em texto junto ao campo, explica o que corrigir e associa a mensagem ao campo para leitores de tela. A cor pode reforçar a indicação.
+- [x] Após criar a conta com sucesso, a página redireciona para `/auth/sign-up/success`.
 
 
 ## ✨ Resultado esperado
