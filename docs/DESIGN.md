@@ -19,7 +19,7 @@ Referências obrigatórias, em **todos os níveis**: **WCAG 2.2 A, AA e AAA** e 
 
 Como o projeto atende a pontos que já aparecem nas telas:
 
-- **Estrutura (NBR 5.3, 5.4, 5.13.6):** um único `h1` por página; o painel da marca é um `aside` com `h2` próprio e vem depois do `main` no código, então o leitor de tela chega primeiro ao formulário. A posição à esquerda é só visual.
+- **Estrutura (NBR 5.3, 5.4, 5.13.6):** um único `h1` por página; o painel da marca é um `aside` com `h2` próprio e vem antes do `main` no código, na mesma ordem em que aparece na tela (WCAG 1.3.2 e 2.4.3). O leitor de tela pula direto para o formulário pelo marco `main`.
 - **Formulários (NBR 5.9):**
     - Campos obrigatórios avisados em texto antes do envio e marcados com `required`.
     - Campos relacionados (nome e sobrenome) agrupados num `fieldset`.
@@ -33,6 +33,7 @@ Como o projeto atende a pontos que já aparecem nas telas:
     - Blocos de texto alinhados à esquerda; nada de texto centralizado.
     - Linhas de no máximo 80 caracteres.
     - Sem abreviações: escreva "por exemplo", não "ex.".
+- **Telas menores que 1024px:** tudo na vertical. O painel da marca ocupa a primeira tela, com um link para o formulário, que ocupa a seguinte. No celular, os cards ilustrativos do painel ficam ocultos para o link caber na primeira tela. Páginas de resultado, como "Conta criada", mostram só o próprio conteúdo (`data-skip-intro`).
 - **Espaçamento e zoom (NBR 5.10.4 e 5.12.7):** nada é cortado nem gera rolagem horizontal com o espaçamento de texto ampliado, em 320px de largura ou com zoom de 200%.
 - **Movimento (NBR 5.15.2):** com "reduzir movimento" ativado no sistema, transições e animações são desligadas.
 - **Idioma (NBR 5.13.3):** todo texto visível está em pt-BR, inclusive a página 404, que substitui a padrão do Next.

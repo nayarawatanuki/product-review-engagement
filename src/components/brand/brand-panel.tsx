@@ -1,6 +1,14 @@
-import { ChartColumn, Sparkles, Star, TrendingUp } from "lucide-react";
+import {
+  ArrowDown,
+  ChartColumn,
+  Sparkles,
+  Star,
+  TrendingUp,
+} from "lucide-react";
 
+import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
+import { cn } from "@/lib/utils";
 
 import { Logo } from "./logo";
 
@@ -23,24 +31,37 @@ const highlights = [
 ];
 
 /**
- * Brand showcase for the auth screens (large viewports only). It is
- * complementary content, so it comes after <main> in the DOM and is moved to
- * the left only visually (`lg:order-first`): screen readers reach the form
- * first. The product preview cards are illustrative, so they are hidden from
- * assistive technology.
+ * Brand showcase for the auth screens: the left column on large viewports and
+ * a full first screen on smaller ones, where a link leads to the form below.
+ * The DOM order matches the visual order, so reading and focus follow the
+ * screen (WCAG 1.3.2 and 2.4.3). The product preview cards are illustrative,
+ * so they are hidden from assistive technology.
  */
-export function BrandPanel() {
+export function BrandPanel({
+  contentId,
+  className,
+}: {
+  contentId: string;
+  className?: string;
+}) {
   return (
     <aside
       aria-labelledby="brand-panel-title"
-      className="relative m-3 hidden overflow-hidden rounded-[2rem] bg-linear-to-br from-accent via-secondary to-[oklch(0.94_0.04_350)] p-12 lg:order-first lg:flex lg:flex-col"
+      className={cn(
+        "relative m-3 flex min-h-[calc(100svh-1.5rem)] flex-col overflow-hidden rounded-[2rem] bg-linear-to-br from-accent via-secondary to-[oklch(0.94_0.04_350)] p-6 sm:p-12 lg:min-h-0",
+        className,
+      )}
     >
       <Logo className="relative" />
 
-      <div className="relative mt-auto pt-10">
+      {/* Keeps the text near the logo on small viewports (four lines at most);
+          there, the spare height goes above the cards or the link instead. */}
+      <div className="max-h-16 grow lg:max-h-none" />
+
+      <div className="relative pt-8 lg:pt-10">
         <h2
           id="brand-panel-title"
-          className="font-heading text-[2rem] leading-tight font-medium text-balance text-foreground xl:text-[2.5rem]"
+          className="font-heading text-[1.75rem] leading-tight font-medium text-balance text-foreground sm:text-[2rem] xl:text-[2.5rem]"
         >
           Avalie produtos e veja o&nbsp;que a comunidade pensa.
         </h2>
@@ -49,7 +70,7 @@ export function BrandPanel() {
         </p>
       </div>
 
-      <ul className="relative mt-8 grid gap-x-6 gap-y-4 xl:grid-cols-3">
+      <ul className="relative mt-6 grid gap-x-6 gap-y-3 pb-8 sm:mt-8 sm:gap-y-4 sm:pb-10 lg:pb-0 xl:grid-cols-3">
         {highlights.map(({ icon: Icon, title, description }) => (
           <li key={title} className="flex gap-3 xl:flex-col xl:gap-2">
             <Icon
@@ -66,7 +87,11 @@ export function BrandPanel() {
         ))}
       </ul>
 
-      <div aria-hidden="true" className="relative mt-26 grid max-w-md gap-3">
+      {/* Hidden on phones, so the message and the link fit in one screen. */}
+      <div
+        aria-hidden="true"
+        className="relative mt-auto hidden max-w-md gap-3 sm:grid lg:mt-26"
+      >
         <div className="rounded-2xl bg-white/85 p-4 shadow-[0_12px_40px_-16px_oklch(0.53_0.17_358/0.35)] backdrop-blur">
           <div className="flex items-center justify-between">
             <p className="text-sm font-medium text-foreground">
@@ -97,6 +122,17 @@ export function BrandPanel() {
           </div>
         </div>
       </div>
+
+      <a
+        href={`#${contentId}`}
+        className={cn(
+          buttonVariants({ size: "lg" }),
+          "relative mt-auto h-11 w-full max-w-md rounded-xl text-base sm:mt-10 lg:hidden",
+        )}
+      >
+        Ir para o formulário
+        <ArrowDown aria-hidden="true" />
+      </a>
     </aside>
   );
 }
