@@ -1,8 +1,26 @@
-import { Sparkles, Star } from "lucide-react";
+import { ChartColumn, Sparkles, Star, TrendingUp } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
 
 import { Logo } from "./logo";
+
+const highlights = [
+  {
+    icon: ChartColumn,
+    title: "Análise em tempo real",
+    description: "Acompanhe as avaliações conforme são publicadas.",
+  },
+  {
+    icon: Sparkles,
+    title: "Inteligência artificial",
+    description: "Consulte resumos das opiniões da comunidade.",
+  },
+  {
+    icon: TrendingUp,
+    title: "Relatórios detalhados",
+    description: "Identifique tendências e padrões por produto.",
+  },
+];
 
 /**
  * Brand showcase for the auth screens (large viewports only). It is
@@ -19,19 +37,36 @@ export function BrandPanel() {
     >
       <Logo className="relative" />
 
-      <div className="relative mt-auto max-w-md">
+      <div className="relative mt-auto pt-10">
         <h2
           id="brand-panel-title"
-          className="font-heading text-4xl leading-tight font-medium text-foreground xl:text-5xl"
+          className="font-heading text-[2rem] leading-tight font-medium text-balance text-foreground xl:text-[2.5rem]"
         >
-          Avalie produtos e veja o que a comunidade pensa.
+          Avalie produtos e veja o&nbsp;que a comunidade pensa.
         </h2>
-        <p className="mt-4 text-base text-muted-foreground">
+        <p className="mt-4 max-w-md text-base text-muted-foreground">
           {siteConfig.description}
         </p>
       </div>
 
-      <div aria-hidden="true" className="relative mt-10 grid max-w-md gap-3">
+      <ul className="relative mt-8 grid gap-x-6 gap-y-4 xl:grid-cols-3">
+        {highlights.map(({ icon: Icon, title, description }) => (
+          <li key={title} className="flex gap-3 xl:flex-col xl:gap-2">
+            <Icon
+              aria-hidden="true"
+              className="mt-0.5 size-5 shrink-0 text-primary"
+            />
+            <div>
+              <p className="text-sm font-medium text-foreground">{title}</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {description}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div aria-hidden="true" className="relative mt-26 grid max-w-md gap-3">
         <div className="rounded-2xl bg-white/85 p-4 shadow-[0_12px_40px_-16px_oklch(0.53_0.17_358/0.35)] backdrop-blur">
           <div className="flex items-center justify-between">
             <p className="text-sm font-medium text-foreground">
