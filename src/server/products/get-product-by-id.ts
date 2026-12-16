@@ -1,5 +1,8 @@
 import "server-only";
 
+import { PRODUCT_COLUMNS } from "@/server/products/product-columns";
+import { getSupabaseAdmin } from "@/server/supabase";
+
 export type Product = {
   id: string;
   name: string;
@@ -11,10 +14,15 @@ export type Product = {
   createdAt: string;
 };
 
-/**
- * Product by id, or `null` when it does not exist. Placeholder until the home
- * feature lands (plans/home.md): there is no products table yet.
- */
-export async function getProductById(_id: string): Promise<Product | null> {
-  return null;
+/** Product by id, or `null` when it does not exist. */
+export async function getProductById(id: string): Promise<Product | null> {
+  const { data, error } = await getSupabaseAdmin()
+    .from("products")
+    .select(PRODUCT_COLUMNS)
+    .eq("id", id)
+    .maybeSingle<Product>();
+
+  if (error) throw new Error(`Failed to get product: ${error.message}`);
+
+  return data;
 }
