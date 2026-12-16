@@ -3,13 +3,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 const PLACEHOLDERS = ["first", "second", "third", "fourth", "fifth", "sixth"];
 
-export function ProductListSkeleton() {
+export function ProductListSkeleton({ count = PLACEHOLDERS.length }) {
   return (
     <>
       <p className="sr-only">Carregando produtos…</p>
       <div aria-hidden="true">
         <ProductGrid>
-          {PLACEHOLDERS.map((placeholder) => (
+          {PLACEHOLDERS.slice(0, count).map((placeholder) => (
             <li key={placeholder}>
               <Skeleton className="aspect-4/3 rounded-2xl" />
               <Skeleton className="mt-5 h-6 w-2/3" />

@@ -1,41 +1,121 @@
 import type { Metadata } from "next";
-import { connection } from "next/server";
+import Link from "next/link";
 import { Suspense } from "react";
 
-import { ProductList } from "@/components/products/product-list";
+import { BowIcon } from "@/components/brand/bow-icon";
+import { CreateAccountLink } from "@/components/home/create-account-link";
+import { RecentProducts } from "@/components/home/recent-products";
 import { ProductListSkeleton } from "@/components/products/product-list-skeleton";
-import { listProducts } from "@/server/products/list-products";
+import { buttonVariants } from "@/components/ui/button";
+import { siteConfig } from "@/config/site";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Produtos",
+  title: { absolute: `${siteConfig.name} | Avaliações de produtos` },
 };
+
+const RECENT_PRODUCTS = 3;
+
+const steps = [
+  {
+    title: "Encontrar um produto",
+    description:
+      "A lista reúne todos os produtos, do mais recente ao mais antigo.",
+  },
+  {
+    title: "Consultar as avaliações",
+    description:
+      "Cada produto mostra a nota média e os comentários publicados.",
+  },
+  {
+    title: "Publicar uma avaliação",
+    description: "Com uma conta, é possível dar uma nota de 1 a 5 e comentar.",
+  },
+];
 
 export default function HomePage() {
   return (
     <>
-      <header className="mb-10">
-        <h1 className="font-heading text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
-          Produtos
-        </h1>
-        <p className="mt-2 text-base text-muted-foreground">
-          Selecione um produto para consultar os detalhes.
-        </p>
-      </header>
-      <Suspense fallback={<ProductListSkeleton />}>
-        <LatestProducts />
-      </Suspense>
+      <section
+        aria-labelledby="home-title"
+        className="relative overflow-hidden rounded-[2rem] bg-accent px-6 py-12 sm:px-12 sm:py-20"
+      >
+        {/* The brand bow, oversized. */}
+        <BowIcon
+          strokeWidth={0.8}
+          className="absolute top-1/2 right-6 hidden size-96 -translate-y-1/2 text-primary opacity-30 lg:block"
+        />
+        <div className="relative max-w-xl">
+          <h1
+            id="home-title"
+            className="font-heading text-4xl leading-tight font-medium tracking-tight text-balance text-foreground sm:text-5xl sm:leading-tight"
+          >
+            Um laço entre quem já usou e quem vai escolher.
+          </h1>
+          <p className="mt-5 max-w-md text-lg text-accent-foreground">
+            Consulte avaliações de produtos feitas por outras pessoas e publique
+            a sua.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/products"
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "h-11 rounded-xl px-5 text-base",
+              )}
+            >
+              Ver produtos
+            </Link>
+            <Suspense>
+              <CreateAccountLink />
+            </Suspense>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="steps-title" className="mt-16">
+        <SectionTitle id="steps-title">Como funciona</SectionTitle>
+        <ol className="mt-6 grid gap-x-6 gap-y-8 md:grid-cols-3">
+          {steps.map(({ title, description }, index) => (
+            <li key={title} className="flex gap-4">
+              <span
+                aria-hidden="true"
+                className="font-heading text-4xl leading-none text-primary"
+              >
+                {index + 1}
+              </span>
+              <div>
+                <h3 className="text-base font-medium text-foreground">
+                  {title}
+                </h3>
+                <p className="mt-1 text-base text-muted-foreground">
+                  {description}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="recent-title" className="mt-16">
+        <SectionTitle id="recent-title">Produtos recentes</SectionTitle>
+        <div className="mt-6">
+          <Suspense fallback={<ProductListSkeleton count={RECENT_PRODUCTS} />}>
+            <RecentProducts count={RECENT_PRODUCTS} />
+          </Suspense>
+        </div>
+      </section>
     </>
   );
 }
 
-async function LatestProducts() {
-  // Always fetched on the visit, never during the build (CI has no database).
-  await connection();
-
-  const firstPage = await listProducts().catch((error) => {
-    console.error("[home]", error);
-    return undefined;
-  });
-
-  return <ProductList firstPage={firstPage} />;
+function SectionTitle({ id, children }: { id: string; children: string }) {
+  return (
+    <h2
+      id={id}
+      className="font-heading text-2xl font-medium tracking-tight text-foreground sm:text-3xl"
+    >
+      {children}
+    </h2>
+  );
 }

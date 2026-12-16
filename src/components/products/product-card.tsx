@@ -4,19 +4,26 @@ import Link from "next/link";
 import { ProductImage } from "@/components/products/product-image";
 import type { Product } from "@/server/products/get-product-by-id";
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({
+  product,
+  heading: Heading = "h2",
+}: {
+  product: Product;
+  /** One level below the title of the section where the card is. */
+  heading?: "h2" | "h3";
+}) {
   return (
     <article className="flex h-full flex-col">
       <ProductImage src={product.imageUrl} name={product.name} />
 
-      <h2 className="mt-3 font-heading text-xl leading-snug font-medium wrap-anywhere text-foreground">
+      <Heading className="mt-3 font-heading text-xl leading-snug font-medium wrap-anywhere text-foreground">
         <Link
           href={`/products/${product.id}`}
           className="flex min-h-11 w-fit items-center rounded-sm underline-offset-4 hover:underline"
         >
           {product.name}
         </Link>
-      </h2>
+      </Heading>
 
       {/* The product page has the full description. */}
       {product.description && (
