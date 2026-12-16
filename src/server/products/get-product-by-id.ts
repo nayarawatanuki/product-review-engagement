@@ -1,5 +1,7 @@
 import "server-only";
 
+import { io } from "next/cache";
+
 import { PRODUCT_COLUMNS } from "@/server/products/product-columns";
 import { getSupabaseAdmin } from "@/server/supabase";
 
@@ -16,6 +18,10 @@ export type Product = {
 
 /** Product by id, or `null` when it does not exist. */
 export async function getProductById(id: string): Promise<Product | null> {
+  // A prefetch may stop rendering before the query ends, which supabase-js
+  // reports as a database failure. This leaves the query out of prefetches.
+  await io();
+
   const { data, error } = await getSupabaseAdmin()
     .from("products")
     .select(PRODUCT_COLUMNS)
