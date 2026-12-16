@@ -46,4 +46,4 @@ Tecnologias previstas para esta camada.
 
 ## ⚡ Automação
 
-- n8n: Criação de fluxos automatizados
+- n8n: Criação de fluxos automatizados (`n8n/README.md`)

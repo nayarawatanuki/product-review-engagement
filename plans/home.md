@@ -40,7 +40,7 @@ Spec: [`specs/home.md`](../specs/home.md) · Branch: `feat/home` · Depende de: 
 
 - As imagens vêm de qualquer domínio, então serão exibidas sem a otimização do Next. Liberar a otimização para qualquer host deixaria nosso servidor processar imagens de terceiros.
 - O build do CI roda sem banco. Por isso, a lista é buscada a cada visita, e não durante o build.
-- Na aula, o n8n roda todo dia e cadastra as ofertas outra vez. A spec não trata repetição, então o mesmo produto pode aparecer mais de uma vez.
+- Na aula, o n8n roda todo dia e cadastra as ofertas outra vez. O nosso workflow (`n8n/`) envia só os produtos novos, mas a API não bloqueia repetições vindas de outras origens.
 
 
 ## 🧪 Validação

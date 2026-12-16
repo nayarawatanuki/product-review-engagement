@@ -1,0 +1,249 @@
+{
+  "id": "lacoImportProducts",
+  "name": "Laço: importar produtos",
+  "nodes": [
+    {
+      "id": "schedule",
+      "name": "Todo dia à meia-noite",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 0,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "manual",
+      "name": "Rodar agora",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 200],
+      "parameters": {}
+    },
+    {
+      "id": "check",
+      "name": "Laço está no ar?",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [220, 0],
+      "parameters": {
+        "url": "http://host.docker.internal:3000/api/v1/products",
+        "options": {}
+      },
+      "notes": "Sem o Laço, o fluxo para aqui. Assim nenhum produto é marcado como enviado sem ter sido.",
+      "notesInFlow": false
+    },
+    {
+      "id": "amazon",
+      "name": "Buscar mais vendidos",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 0],
+      "parameters": {
+        "url": "https://www.amazon.com.br/gp/bestsellers/beauty",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "extract",
+      "name": "Extrair produtos",
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [660, 0],
+      "parameters": {
+        "operation": "extractHtmlContent",
+        "dataPropertyName": "data",
+        "extractionValues": {
+          "values": [
+            {
+              "key": "name",
+              "cssSelector": ".p13n-sc-uncoverable-faceout img.p13n-product-image",
+              "returnValue": "attribute",
+              "attribute": "alt",
+              "returnArray": true
+            },
+            {
+              "key": "asin",
+              "cssSelector": ".p13n-sc-uncoverable-faceout",
+              "returnValue": "attribute",
+              "attribute": "id",
+              "returnArray": true
+            },
+            {
+              "key": "image",
+              "cssSelector": ".p13n-sc-uncoverable-faceout img.p13n-product-image",
+              "returnValue": "attribute",
+              "attribute": "src",
+              "returnArray": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "format",
+      "name": "Montar produtos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [880, 0],
+      "parameters": {
+        "jsCode": "// The three lists must match, one entry per product. Otherwise Amazon changed\n// the page, and the selectors of the previous node need an update.\nconst { name, asin, image } = $input.first().json;\n\nif (!name?.length || name.length !== asin?.length || name.length !== image?.length) {\n  throw new Error('A página da Amazon mudou: revise os seletores do nó \"Extrair produtos\".');\n}\n\nreturn name.map((productName, index) => ({\n  json: {\n    name: productName,\n    // Short link: no tracking parameters, and always the same for a product.\n    link: `https://www.amazon.com.br/dp/${asin[index]}`,\n    image: image[index],\n  },\n}));\n"
+      }
+    },
+    {
+      "id": "dedupe",
+      "name": "Só produtos novos",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [1100, 0],
+      "parameters": {
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "dedupeValue": "={{ $json.link }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "create",
+      "name": "Cadastrar no Laço",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1320, 0],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3000/api/v1/products",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "name",
+              "value": "={{ $json.name }}"
+            },
+            {
+              "name": "link",
+              "value": "={{ $json.link }}"
+            },
+            {
+              "name": "image",
+              "value": "={{ $json.image }}"
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 5,
+              "batchInterval": 500
+            }
+          }
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "Todo dia à meia-noite": {
+      "main": [
+        [
+          {
+            "node": "Laço está no ar?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Laço está no ar?": {
+      "main": [
+        [
+          {
+            "node": "Buscar mais vendidos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar mais vendidos": {
+      "main": [
+        [
+          {
+            "node": "Extrair produtos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extrair produtos": {
+      "main": [
+        [
+          {
+            "node": "Montar produtos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar produtos": {
+      "main": [
+        [
+          {
+            "node": "Só produtos novos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Só produtos novos": {
+      "main": [
+        [
+          {
+            "node": "Cadastrar no Laço",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rodar agora": {
+      "main": [
+        [
+          {
+            "node": "Laço está no ar?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo"
+  }
+}
