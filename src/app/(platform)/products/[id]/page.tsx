@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { io } from "next/cache";
 import { notFound } from "next/navigation";
 import { cache, type ReactNode, Suspense } from "react";
 
@@ -12,7 +13,11 @@ import { listProductFeedbacks } from "@/server/feedbacks/list-product-feedbacks"
 import { getProductById } from "@/server/products/get-product-by-id";
 
 // One query per request, shared by the metadata and the page.
-const getProduct = cache(getProductById);
+const getProduct = cache(async (id: string) => {
+  // Keeps the query out of prefetches: see `listProductFeedbacks`.
+  await io();
+  return getProductById(id);
+});
 
 type ProductPageProps = PageProps<"/products/[id]">;
 

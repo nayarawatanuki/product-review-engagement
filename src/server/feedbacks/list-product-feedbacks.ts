@@ -1,5 +1,7 @@
 import "server-only";
 
+import { io } from "next/cache";
+
 import { getSupabaseAdmin } from "@/server/supabase";
 
 /** Public data only: the page is open, so the author is just a first name. */
@@ -23,6 +25,10 @@ type FeedbackRow = {
 export async function listProductFeedbacks(
   productId: string,
 ): Promise<ProductFeedback[]> {
+  // A prefetch may stop the render before the query finishes, which supabase-js
+  // reports as a database failure. Wait for the real navigation.
+  await io();
+
   const { data, error } = await getSupabaseAdmin()
     .from("products_feedbacks")
     .select("id, score, comment, created_at, author:accounts(first_name)")

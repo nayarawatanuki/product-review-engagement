@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { CircleAlert, CircleCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useLayoutEffect } from "react";
 import { useForm } from "react-hook-form";
 
 import { CommentField } from "@/components/feedback/comment-field";
@@ -40,7 +41,12 @@ export function FeedbackForm({ productId }: { productId: string }) {
     }),
   );
 
-  const { error, isPending, isSuccess } = createFeedback;
+  const { error, isPending, isSuccess, reset: resetStatus } = createFeedback;
+
+  // With Cache Components, Next.js hides the page on navigation instead of
+  // unmounting it. Clear the status, so the form does not come back "sending"
+  // or with an old result; a comment not sent yet is kept on purpose.
+  useLayoutEffect(() => resetStatus, [resetStatus]);
 
   function onSubmit(values: ProductFeedbackFormValues) {
     if (isPending) return;
@@ -52,7 +58,7 @@ export function FeedbackForm({ productId }: { productId: string }) {
       noValidate
       // An invalid attempt clears the result of the previous one, so a success
       // message never shows next to field errors.
-      onSubmit={form.handleSubmit(onSubmit, () => createFeedback.reset())}
+      onSubmit={form.handleSubmit(onSubmit, () => resetStatus())}
     >
       <FieldGroup>
         <p className="text-sm text-muted-foreground">
