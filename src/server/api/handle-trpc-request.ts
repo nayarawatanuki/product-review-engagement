@@ -8,6 +8,13 @@ const CREATED_PATHS = new Set(["sign-up", "product-feedbacks"]);
 
 /** Serves the procedures of `appRouter`. Shared by the `/api/v1` routes. */
 export function handleTRPCRequest(req: Request) {
+  // Other sites must not act for the person (CSRF), such as signing them out.
+  // Browsers always send this header; other clients, like n8n, do not.
+  const site = req.headers.get("sec-fetch-site") ?? "none";
+  if (req.method === "POST" && site !== "none" && site !== "same-origin") {
+    return Response.json({ message: "Origem não permitida." }, { status: 403 });
+  }
+
   return fetchRequestHandler({
     endpoint: "/api/v1",
     req,
