@@ -4,7 +4,7 @@ import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
 
 import { appRouter } from "@/server/api/root";
 
-const CREATED_PATHS = new Set(["sign-up"]);
+const CREATED_PATHS = new Set(["sign-up", "product-feedbacks"]);
 
 /** Serves the procedures of `appRouter`. Shared by the `/api/v1` routes. */
 export function handleTRPCRequest(req: Request) {
