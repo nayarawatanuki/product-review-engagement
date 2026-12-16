@@ -20,7 +20,7 @@ Um commit pequeno, feito por quem orquestra, para os três subagents partirem do
 
 - `src/lib/validation/sign-in.ts`: e-mail normalizado como no cadastro; senha apenas obrigatória. A regra de 8 caracteres não se repete aqui, pois só ajudaria quem tenta adivinhar senhas.
 - `src/server/auth/verify-credentials.ts`: busca a conta e compara com `bcrypt`. Se o e-mail não existir, compara com um hash fictício, para o tempo de resposta não revelar quais e-mails têm cadastro. Conta com `active = false` recebe o mesmo erro genérico.
-- `src/server/auth/session.ts`: cookie assinado com `jose` (HS256), contendo só o `id` da conta e a validade de 7 dias. `httpOnly`, `sameSite: lax` e `secure` em produção.
+- `src/server/auth/session.ts`: cookie assinado com `jose` (HS256), contendo só o `id` da sessão e a validade de 7 dias. `httpOnly`, `sameSite: lax` e `secure` em produção.
 - `src/server/auth/current-account.ts`: `getCurrentAccount()` lê o cookie, busca a conta ativa e devolve `{ id, firstName, lastName, email } | null`. O hash da senha nunca sai daqui.
 - `src/server/api/trpc.ts`: `protectedProcedure`, que responde `401` sem sessão.
 - `POST /api/v1/sign-in`: `200`, `400` ou `401`.
@@ -36,9 +36,9 @@ Um commit pequeno, feito por quem orquestra, para os três subagents partirem do
 
 ## ✅ Decisões aprovadas
 
-1. **Sessão em cookie assinado, sem tabela.** O escopo da spec não inclui banco de dados. Em troca, não dá para revogar uma sessão específica antes de ela expirar; desativar a conta continua bloqueando o acesso.
+1. **Sessão em cookie assinado, com registro na tabela `sessions`.** O cookie guarda só o identificador da sessão. Assim, sair encerra a sessão também no servidor e invalida qualquer cópia do cookie.
 2. **DiceBear pelo pacote npm, não pela API HTTP.** O avatar é gerado no nosso servidor e nenhum dado da conta vai para terceiros.
-3. **Sem botão "Sair".** A spec não pede. Sem ele, a sessão só termina em 7 dias ou limpando os cookies, o que é ruim em computador compartilhado. Recomendo incluir se a aula cobrir.
+3. **Botão "Sair" no cabeçalho.** A spec não pede; incluído a pedido da Na, porque sem ele a sessão só terminaria em 7 dias. O servidor recusa pedidos vindos de outros sites (CSRF).
 
 
 ## ⚠️ Riscos

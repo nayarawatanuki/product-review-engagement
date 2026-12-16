@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { getCurrentAccount } from "@/server/auth/current-account";
 
 import { AccountAvatar } from "./account-avatar";
+import { SignOutButton } from "./sign-out-button";
 
 /** Reads the session, so it must be rendered inside a `<Suspense>` boundary. */
 export async function AccountStatus() {
@@ -42,7 +43,7 @@ export async function AccountStatus() {
   }
 
   return (
-    <div className="flex min-w-0 items-center gap-3">
+    <div className="flex min-w-0 flex-wrap items-center gap-3">
       <AccountAvatar accountId={account.id} />
       {/* Long names and e-mails wrap instead of being cut off. */}
       <div className="min-w-0 text-sm wrap-anywhere">
@@ -52,6 +53,7 @@ export async function AccountStatus() {
         </p>
         <p className="text-muted-foreground">{account.email}</p>
       </div>
+      <SignOutButton />
     </div>
   );
 }
