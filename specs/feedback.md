@@ -51,7 +51,7 @@ React.js, Next.js, React Hook Form, shadcn/ui, Tailwind CSS, Supabase, tRPC, Bun
 
 ## 🧪 Critérios de aceitação
 
-- [ ] A página de detalhes do produto mostra as informações do produto, as avaliações e o formulário para nova avaliação.
+- [x] A página de detalhes do produto mostra as informações do produto, as avaliações e o formulário para nova avaliação.
 
 
 ## ✨ Resultado esperado

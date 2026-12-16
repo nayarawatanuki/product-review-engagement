@@ -9,7 +9,16 @@ import { useState } from "react";
  * never downloads third-party images. The fixed ratio reserves the space, and
  * multiplying blends white photo backgrounds into the blush plate.
  */
-export function ProductImage({ src, name }: { src: string; name: string }) {
+export function ProductImage({
+  src,
+  name,
+  eager = false,
+}: {
+  src: string;
+  name: string;
+  /** For the main image of a page, which must not wait to be on screen. */
+  eager?: boolean;
+}) {
   const [hasFailed, setHasFailed] = useState(false);
 
   return (
@@ -25,6 +34,7 @@ export function ProductImage({ src, name }: { src: string; name: string }) {
           alt={`Foto de ${name}`}
           fill
           unoptimized
+          loading={eager ? "eager" : "lazy"}
           referrerPolicy="no-referrer"
           onError={() => setHasFailed(true)}
           className="object-contain p-5 mix-blend-multiply"
