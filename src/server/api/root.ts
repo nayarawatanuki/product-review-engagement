@@ -1,5 +1,6 @@
 import "server-only";
 
+import { productsProcedure } from "@/server/api/routers/products";
 import { signInProcedure } from "@/server/api/routers/sign-in";
 import { signUpProcedure } from "@/server/api/routers/sign-up";
 import { createTRPCRouter } from "@/server/api/trpc";
@@ -10,6 +11,7 @@ import { createTRPCRouter } from "@/server/api/trpc";
  */
 export const appRouter = createTRPCRouter({
   "sign-in": signInProcedure,
+  products: productsProcedure,
   "sign-up": signUpProcedure,
 });
 

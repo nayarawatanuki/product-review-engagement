@@ -25,13 +25,13 @@ export default function NotFound() {
           O endereço acessado não existe ou ainda não está disponível.
         </p>
         <Link
-          href="/auth/sign-up"
+          href="/"
           className={cn(
             buttonVariants({ size: "lg" }),
             "mt-8 h-11 w-full rounded-xl text-base",
           )}
         >
-          Ir para o cadastro
+          Ver produtos
         </Link>
       </div>
     </main>

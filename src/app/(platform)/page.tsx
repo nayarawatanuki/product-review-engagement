@@ -1,27 +1,41 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
+import { Suspense } from "react";
 
-import { Skeleton } from "@/components/ui/skeleton";
+import { ProductList } from "@/components/products/product-list";
+import { ProductListSkeleton } from "@/components/products/product-list-skeleton";
+import { listProducts } from "@/server/products/list-products";
 
 export const metadata: Metadata = {
   title: "Produtos",
 };
 
-const PLACEHOLDERS = ["first", "second", "third"];
-
 export default function HomePage() {
   return (
     <>
-      <h1 className="font-heading text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
-        Produtos
-      </h1>
-      <div
-        aria-hidden="true"
-        className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-      >
-        {PLACEHOLDERS.map((placeholder) => (
-          <Skeleton key={placeholder} className="h-72 rounded-2xl" />
-        ))}
-      </div>
+      <header className="mb-10">
+        <h1 className="font-heading text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
+          Produtos
+        </h1>
+        <p className="mt-2 text-base text-muted-foreground">
+          Selecione um produto para consultar os detalhes.
+        </p>
+      </header>
+      <Suspense fallback={<ProductListSkeleton />}>
+        <LatestProducts />
+      </Suspense>
     </>
   );
+}
+
+async function LatestProducts() {
+  // Always fetched on the visit, never during the build (CI has no database).
+  await connection();
+
+  const firstPage = await listProducts().catch((error) => {
+    console.error("[home]", error);
+    return undefined;
+  });
+
+  return <ProductList firstPage={firstPage} />;
 }
