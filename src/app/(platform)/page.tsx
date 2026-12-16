@@ -39,7 +39,7 @@ export default function HomePage() {
     <>
       <section
         aria-labelledby="home-title"
-        className="rounded-[2rem] bg-accent px-6 py-12 sm:px-12 sm:py-20"
+        className="rounded-[2rem] bg-accent px-6 py-8 sm:px-10 sm:py-12"
       >
         <div className="flex items-center justify-between gap-12">
           <div className="max-w-xl">
@@ -61,13 +61,13 @@ export default function HomePage() {
         </div>
 
         {/* The minimum height reserves the space while the numbers load. */}
-        <div className="mt-10 min-h-16">
+        <div className="mt-8 min-h-16">
           <Suspense>
             <PlatformStats />
           </Suspense>
         </div>
         {/* On phones, the buttons take the whole line instead. */}
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-end">
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-end">
           <Link
             href="/products"
             className={cn(
