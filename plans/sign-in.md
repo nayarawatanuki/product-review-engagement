@@ -39,11 +39,12 @@ Um commit pequeno, feito por quem orquestra, para os três subagents partirem do
 1. **Sessão em cookie assinado, com registro na tabela `sessions`.** O cookie guarda só o identificador da sessão. Assim, sair encerra a sessão também no servidor e invalida qualquer cópia do cookie.
 2. **DiceBear pelo pacote npm, não pela API HTTP.** O avatar é gerado no nosso servidor e nenhum dado da conta vai para terceiros.
 3. **Botão "Sair" no cabeçalho.** A spec não pede; incluído a pedido da Na, porque sem ele a sessão só terminaria em 7 dias. O servidor recusa pedidos vindos de outros sites (CSRF).
+4. **Limite de tentativas em 15 minutos.** No acesso: 5 por rede + e-mail, 20 por e-mail e 50 por rede. No cadastro: 20 por rede. Acima disso, a API responde `429`. O limite por e-mail evita ataques distribuídos, mas permite bloquear o acesso de alguém por até 15 minutos usando várias redes.
 
 
 ## ⚠️ Riscos
 
-- Não há limite de tentativas de login. Está fora da spec, mas deve existir antes do deploy público.
+- O limite de tentativas confia no IP informado pela Vercel. Em outra hospedagem, é preciso conferir se o proxy preenche o `x-forwarded-for`.
 - `SESSION_SECRET` passa a ser obrigatória: sem ela no `.env`, até o cadastro para de funcionar.
 
 

@@ -4,6 +4,7 @@ import { TRPCError } from "@trpc/server";
 
 import { signInInputSchema } from "@/lib/validation/sign-in";
 import { publicProcedure } from "@/server/api/trpc";
+import { limitSignIn } from "@/server/auth/rate-limit";
 import { createSession } from "@/server/auth/session";
 import { verifyCredentials } from "@/server/auth/verify-credentials";
 
@@ -11,6 +12,7 @@ export const signInProcedure = publicProcedure
   .input(signInInputSchema)
   .mutation(async ({ input }) => {
     try {
+      const forgiveAttempts = await limitSignIn(input.email);
       const accountId = await verifyCredentials(input);
       if (!accountId) {
         throw new TRPCError({
@@ -19,6 +21,7 @@ export const signInProcedure = publicProcedure
         });
       }
 
+      await forgiveAttempts();
       await createSession(accountId);
       return { id: accountId };
     } catch (error) {
