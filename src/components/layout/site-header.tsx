@@ -5,11 +5,12 @@ import { Logo } from "@/components/brand/logo";
 import { siteConfig } from "@/config/site";
 
 import { AccountStatus, AccountStatusSkeleton } from "./account-status";
+import { SiteNav, SiteNavLinks } from "./site-nav";
 
 export function SiteHeader() {
   return (
     <header className="border-b bg-card">
-      {/* Wraps on narrow screens: the account goes to its own line. */}
+      {/* Wraps on narrow screens: each part goes to its own line if needed. */}
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-3 sm:px-8">
         <Link
           href="/"
@@ -18,6 +19,9 @@ export function SiteHeader() {
         >
           <Logo />
         </Link>
+        <Suspense fallback={<SiteNavLinks />}>
+          <SiteNav />
+        </Suspense>
         <Suspense fallback={<AccountStatusSkeleton />}>
           <AccountStatus />
         </Suspense>
