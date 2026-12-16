@@ -15,7 +15,7 @@ const actionClassName = "h-11 w-full rounded-xl text-base";
 
 export default function SignUpSuccessPage() {
   return (
-    <div>
+    <div data-skip-intro>
       <span className="mb-6 grid size-16 place-items-center rounded-3xl bg-accent text-primary">
         <BowIcon className="size-9" />
       </span>
