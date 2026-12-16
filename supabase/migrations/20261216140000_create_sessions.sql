@@ -14,3 +14,5 @@ create index sessions_account_id_idx on public.sessions (account_id);
 -- policies plus revoked grants keeps the table closed to the public Data API.
 alter table public.sessions enable row level security;
 revoke all on table public.sessions from anon, authenticated;
+-- Not every Supabase project grants this to the server by default.
+grant select, insert, update, delete on table public.sessions to service_role;
