@@ -4,6 +4,7 @@ import { Suspense } from "react";
 
 import { BowIcon } from "@/components/brand/bow-icon";
 import { CreateAccountLink } from "@/components/home/create-account-link";
+import { PlatformStats } from "@/components/home/platform-stats";
 import { RecentProducts } from "@/components/home/recent-products";
 import { ProductListSkeleton } from "@/components/products/product-list-skeleton";
 import { buttonVariants } from "@/components/ui/button";
@@ -38,38 +39,47 @@ export default function HomePage() {
     <>
       <section
         aria-labelledby="home-title"
-        className="relative overflow-hidden rounded-[2rem] bg-accent px-6 py-12 sm:px-12 sm:py-20"
+        className="rounded-[2rem] bg-accent px-6 py-8 sm:px-10 sm:py-12"
       >
-        {/* The brand bow, oversized. */}
-        <BowIcon
-          strokeWidth={0.8}
-          className="absolute top-1/2 right-6 hidden size-96 -translate-y-1/2 text-primary opacity-30 lg:block"
-        />
-        <div className="relative max-w-xl">
-          <h1
-            id="home-title"
-            className="font-heading text-4xl leading-tight font-medium tracking-tight text-balance text-foreground sm:text-5xl sm:leading-tight"
-          >
-            Um laço entre quem já usou e quem vai escolher.
-          </h1>
-          <p className="mt-5 max-w-md text-lg text-accent-foreground">
-            Consulte avaliações de produtos feitas por outras pessoas e publique
-            a sua.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/products"
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "h-11 rounded-xl px-5 text-base",
-              )}
+        <div className="flex items-center justify-between gap-12">
+          <div className="max-w-xl">
+            <h1
+              id="home-title"
+              className="font-heading text-4xl leading-tight font-medium tracking-tight text-balance text-foreground sm:text-5xl sm:leading-tight"
             >
-              Ver produtos
-            </Link>
-            <Suspense>
-              <CreateAccountLink />
-            </Suspense>
+              Um laço entre quem já usou e quem vai escolher.
+            </h1>
+            <p className="mt-5 max-w-md text-lg text-accent-foreground">
+              Consulte avaliações de produtos feitas por outras pessoas e
+              publique a sua.
+            </p>
           </div>
+          <BowIcon
+            strokeWidth={0.8}
+            className="-my-12 hidden size-80 shrink-0 text-primary opacity-30 lg:block"
+          />
+        </div>
+
+        {/* The minimum height reserves the space while the numbers load. */}
+        <div className="mt-8 min-h-16">
+          <Suspense>
+            <PlatformStats />
+          </Suspense>
+        </div>
+        {/* On phones, the buttons take the whole line instead. */}
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-end">
+          <Link
+            href="/products"
+            className={cn(
+              buttonVariants({ size: "lg" }),
+              "h-11 rounded-xl px-5 text-base",
+            )}
+          >
+            Ver produtos
+          </Link>
+          <Suspense>
+            <CreateAccountLink />
+          </Suspense>
         </div>
       </section>
 

@@ -32,7 +32,8 @@ Spec: [`specs/home.md`](../specs/home.md) · Branch: `feat/home` · Depende de: 
 2. **Coluna nova `image_url`.** A spec exige imagem na lista e no `POST`, mas não a colocou na tabela. Proponho guardar a URL; upload de arquivo fica fora.
 3. **`POST` aberto em desenvolvimento e protegido em produção.** Na aula, o endpoint é público para o n8n local cadastrar produtos. Sem `PRODUCTS_ADMIN_KEY`, ele funciona assim em desenvolvimento, mas fica fechado em produção. Com a variável configurada, exige o header `x-admin-key` em qualquer ambiente.
 4. **Home e lista em páginas separadas.** A spec permite "criar uma nova página". `/` apresenta a plataforma e os produtos recentes; `/products` tem a lista completa, com a rolagem infinita.
-5. **`POST /products` lido como `/api/v1/products`**, para seguir o padrão dos outros endpoints.
+5. **Marcos de credibilidade com números reais.** A home mostra o total de avaliações, produtos e pessoas contado no banco, e não números ilustrativos. Totais zerados não aparecem.
+6. **`POST /products` lido como `/api/v1/products`**, para seguir o padrão dos outros endpoints.
 
 
 ## ⚠️ Riscos
