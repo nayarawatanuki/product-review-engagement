@@ -20,6 +20,8 @@ on public.products (created_at desc, id desc);
 -- policies plus revoked grants keeps the table closed to the public Data API.
 alter table public.products enable row level security;
 revoke all on table public.products from anon, authenticated;
+-- Not every Supabase project grants this to the server by default.
+grant select, insert, update, delete on table public.products to service_role;
 
 create trigger products_set_updated_at
 before update on public.products
