@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { SignUpForm } from "@/components/auth/sign-up-form";
 
@@ -19,6 +20,15 @@ export default function SignUpPage() {
         </p>
       </header>
       <SignUpForm />
+      <p className="mt-6 flex flex-wrap items-center gap-x-2 text-base text-muted-foreground">
+        Já tem uma conta?
+        <Link
+          href="/auth/sign-in"
+          className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4"
+        >
+          Acessar a plataforma
+        </Link>
+      </p>
     </>
   );
 }
