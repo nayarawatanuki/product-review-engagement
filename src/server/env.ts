@@ -5,6 +5,12 @@ import { z } from "zod";
 const serverEnvSchema = z.object({
   SUPABASE_URL: z.url(),
   SUPABASE_SECRET_KEY: z.string().min(1),
+  SESSION_SECRET: z.string().min(32),
+  // Optional: see .env.example. An empty value counts as not set.
+  PRODUCTS_ADMIN_KEY: z
+    .string()
+    .optional()
+    .transform((value) => value || undefined),
 });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;
