@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { CircleAlert } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { TextField } from "@/components/form/text-field";
@@ -63,6 +63,19 @@ export function SignUpForm() {
     }),
   );
 
+  // With Cache Components, Next.js hides the page on navigation instead of
+  // unmounting it. Clear it, so the passwords do not stay in the document and
+  // the form is ready to use if the person comes back.
+  const { reset: resetForm } = form;
+  const { reset: resetSignUp } = signUp;
+  useLayoutEffect(() => {
+    return () => {
+      resetForm();
+      resetSignUp();
+      setShowPasswords(false);
+    };
+  }, [resetForm, resetSignUp]);
+
   const isBusy = signUp.isPending || signUp.isSuccess;
   const hasFieldError =
     signUp.error?.data?.code === "CONFLICT" ||
@@ -74,13 +87,21 @@ export function SignUpForm() {
   }
 
   return (
-    <form noValidate onSubmit={form.handleSubmit(onSubmit)}>
+    // `method="post"` keeps the passwords out of the URL if the form is sent
+    // before the page finishes loading its JavaScript.
+    <form noValidate method="post" onSubmit={form.handleSubmit(onSubmit)}>
       <FieldGroup>
         {signUp.error && !hasFieldError && (
           <Alert variant="destructive">
             <CircleAlert aria-hidden="true" />
             <AlertTitle>Erro ao criar a conta</AlertTitle>
-            <AlertDescription>{signUp.error.message}</AlertDescription>
+            <AlertDescription>
+              {/* Without `data`, the API did not answer and the message is the
+                  browser's own, in English. */}
+              {signUp.error.data
+                ? signUp.error.message
+                : "Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente."}
+            </AlertDescription>
           </Alert>
         )}
 
