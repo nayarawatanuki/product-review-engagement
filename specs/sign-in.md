@@ -58,11 +58,11 @@ React.js, Next.js, React Hook Form, shadcn/ui, Tailwind CSS, Supabase, tRPC, Bun
 
 ## 🧪 Critérios de aceitação
 
-- [ ] A página de acesso está disponível em `/auth/sign-in`.
-- [ ] A página contém um formulário com validação.
-- [ ] A plataforma envia os dados à API e recebe uma resposta.
-- [ ] O formulário informa possíveis erros em um alerta vermelho.
-- [ ] Em caso de sucesso, a página navega para a home (`/`).
+- [x] A página de acesso está disponível em `/auth/sign-in`.
+- [x] A página contém um formulário com validação.
+- [x] A plataforma envia os dados à API e recebe uma resposta.
+- [x] O formulário informa possíveis erros em um alerta vermelho.
+- [x] Em caso de sucesso, a página navega para a home (`/`).
 
 
 ## ✨ Resultado esperado

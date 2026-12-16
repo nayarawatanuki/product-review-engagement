@@ -1,5 +1,6 @@
 import "server-only";
 
+import { signInProcedure } from "@/server/api/routers/sign-in";
 import { signUpProcedure } from "@/server/api/routers/sign-up";
 import { createTRPCRouter } from "@/server/api/trpc";
 
@@ -8,6 +9,7 @@ import { createTRPCRouter } from "@/server/api/trpc";
  * at `POST /api/v1/sign-up`, as the spec requires.
  */
 export const appRouter = createTRPCRouter({
+  "sign-in": signInProcedure,
   "sign-up": signUpProcedure,
 });
 
