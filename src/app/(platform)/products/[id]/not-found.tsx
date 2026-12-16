@@ -13,7 +13,7 @@ export default function ProductNotFound() {
         O produto acessado não existe ou não está mais disponível.
       </p>
       <Link
-        href="/"
+        href="/products"
         className={cn(
           buttonVariants({ size: "lg" }),
           "mt-8 h-11 w-full rounded-xl text-base",

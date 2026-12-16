@@ -56,7 +56,7 @@ React.js, Next.js, React Hook Form, shadcn/ui, Tailwind CSS, Supabase, tRPC, Bun
 
 ## 🧪 Critérios de aceitação
 
-- [x] A página home lista todos os produtos existentes.
+- [x] A página de produtos (`/products`), acessível pela home, lista todos os produtos existentes.
 
 
 ## ✨ Resultado esperado

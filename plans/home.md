@@ -20,7 +20,8 @@ Spec: [`specs/home.md`](../specs/home.md) · Branch: `feat/home` · Depende de: 
 
 **Front-end**
 
-- `src/app/(platform)/page.tsx`: a primeira página de produtos vem pronta do servidor, dentro de `<Suspense>` com esqueleto; as seguintes chegam com `useInfiniteQuery`.
+- `src/app/(platform)/page.tsx`: home com a apresentação, como funciona e os três produtos mais recentes.
+- `src/app/(platform)/products/page.tsx`: a primeira página de produtos vem pronta do servidor, dentro de `<Suspense>` com esqueleto; as seguintes chegam com `useInfiniteQuery`.
 - `src/components/products/`: card (imagem, nome com link para `/products/[id]`, descrição e link para o site do produto, como na aula), lista e estados vazio, de erro e de fim da lista.
 - Rolagem infinita com botão `Carregar mais produtos`: carrega sozinha ao chegar perto do fim, e o botão atende quem usa teclado ou leitor de tela. O carregamento é anunciado sem mover o foco.
 
@@ -30,7 +31,8 @@ Spec: [`specs/home.md`](../specs/home.md) · Branch: `feat/home` · Depende de: 
 1. **`score` como nota média, não `boolean`.** A spec pede `boolean`, mas a de Feedback usa notas de 1 a 5. Proponho `numeric(2,1)`, vazio até a primeira avaliação. Se a aula usa `boolean` de propósito, mantenho.
 2. **Coluna nova `image_url`.** A spec exige imagem na lista e no `POST`, mas não a colocou na tabela. Proponho guardar a URL; upload de arquivo fica fora.
 3. **`POST` aberto em desenvolvimento e protegido em produção.** Na aula, o endpoint é público para o n8n local cadastrar produtos. Sem `PRODUCTS_ADMIN_KEY`, ele funciona assim em desenvolvimento, mas fica fechado em produção. Com a variável configurada, exige o header `x-admin-key` em qualquer ambiente.
-4. **`POST /products` lido como `/api/v1/products`**, para seguir o padrão dos outros endpoints.
+4. **Home e lista em páginas separadas.** A spec permite "criar uma nova página". `/` apresenta a plataforma e os produtos recentes; `/products` tem a lista completa, com a rolagem infinita.
+5. **`POST /products` lido como `/api/v1/products`**, para seguir o padrão dos outros endpoints.
 
 
 ## ⚠️ Riscos

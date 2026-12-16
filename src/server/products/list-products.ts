@@ -19,6 +19,7 @@ export type ProductPage = {
  */
 export async function listProducts(
   cursor?: ProductCursor | null,
+  pageSize = PAGE_SIZE,
 ): Promise<ProductPage> {
   let query = getSupabaseAdmin()
     .from("products")
@@ -26,7 +27,7 @@ export async function listProducts(
     .order("created_at", { ascending: false })
     .order("id", { ascending: false })
     // The extra row only tells whether there is a next page.
-    .limit(PAGE_SIZE + 1);
+    .limit(pageSize + 1);
 
   if (cursor) {
     // Same as (created_at, id) < (cursor.createdAt, cursor.id). `lte` lets the
@@ -43,10 +44,10 @@ export async function listProducts(
   >();
   if (error) throw new Error(`Failed to list products: ${error.message}`);
 
-  const products = data.slice(0, PAGE_SIZE);
+  const products = data.slice(0, pageSize);
   const last = products.at(-1);
   const nextCursor =
-    last && data.length > PAGE_SIZE
+    last && data.length > pageSize
       ? { createdAt: last.createdAt, id: last.id }
       : null;
 

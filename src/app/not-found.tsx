@@ -25,7 +25,7 @@ export default function NotFound() {
           O endereço acessado não existe ou ainda não está disponível.
         </p>
         <Link
-          href="/"
+          href="/products"
           className={cn(
             buttonVariants({ size: "lg" }),
             "mt-8 h-11 w-full rounded-xl text-base",
