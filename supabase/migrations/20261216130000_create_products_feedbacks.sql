@@ -23,6 +23,8 @@ on public.products_feedbacks (product_id, created_at desc);
 -- policies plus revoked grants keeps the table closed to the public Data API.
 alter table public.products_feedbacks enable row level security;
 revoke all on table public.products_feedbacks from anon, authenticated;
+-- Not every Supabase project grants this to the server by default.
+grant select, insert, update, delete on table public.products_feedbacks to service_role;
 
 -- Keeps products.score equal to the average of the product's reviews.
 create function public.refresh_product_score()
