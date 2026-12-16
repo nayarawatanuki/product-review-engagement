@@ -1,6 +1,27 @@
-import { redirect } from "next/navigation";
+import type { Metadata } from "next";
 
-// Sign-up is the only feature so far; the home page arrives in a later spec.
+import { Skeleton } from "@/components/ui/skeleton";
+
+export const metadata: Metadata = {
+  title: "Produtos",
+};
+
+const PLACEHOLDERS = ["first", "second", "third"];
+
 export default function HomePage() {
-  redirect("/auth/sign-up");
+  return (
+    <>
+      <h1 className="font-heading text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
+        Produtos
+      </h1>
+      <div
+        aria-hidden="true"
+        className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        {PLACEHOLDERS.map((placeholder) => (
+          <Skeleton key={placeholder} className="h-72 rounded-2xl" />
+        ))}
+      </div>
+    </>
+  );
 }

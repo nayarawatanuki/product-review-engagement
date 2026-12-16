@@ -1,7 +1,9 @@
 import "server-only";
 
-import { initTRPC } from "@trpc/server";
+import { initTRPC, TRPCError } from "@trpc/server";
 import { ZodError, z } from "zod";
+
+import { getCurrentAccount } from "@/server/auth/current-account";
 
 const t = initTRPC.create({
   errorFormatter({ shape, error }) {
@@ -16,3 +18,16 @@ const t = initTRPC.create({
 
 export const createTRPCRouter = t.router;
 export const publicProcedure = t.procedure;
+
+/** Requires a session: `ctx.account` is the signed-in account, else 401. */
+export const protectedProcedure = t.procedure.use(async ({ next }) => {
+  const account = await getCurrentAccount();
+  if (!account) {
+    throw new TRPCError({
+      code: "UNAUTHORIZED",
+      message: "Acesse sua conta para continuar.",
+    });
+  }
+
+  return next({ ctx: { account } });
+});
