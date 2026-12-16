@@ -1,0 +1,131 @@
+"use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation } from "@tanstack/react-query";
+import { CircleAlert, CircleCheck } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+
+import { CommentField } from "@/components/feedback/comment-field";
+import { RatingField } from "@/components/feedback/rating-field";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { FieldGroup } from "@/components/ui/field";
+import {
+  type ProductFeedbackFormValues,
+  productFeedbackFormSchema,
+} from "@/lib/validation/product-feedback";
+import { useTRPC } from "@/trpc/provider";
+
+const FALLBACK_ERROR_MESSAGE =
+  "Não foi possível enviar a avaliação. Tente novamente em alguns instantes.";
+
+export function FeedbackForm({ productId }: { productId: string }) {
+  const router = useRouter();
+  const trpc = useTRPC();
+
+  const form = useForm<ProductFeedbackFormValues>({
+    resolver: zodResolver(productFeedbackFormSchema),
+    defaultValues: { score: undefined, comment: "" },
+  });
+
+  const createFeedback = useMutation(
+    trpc["product-feedbacks"].mutationOptions({
+      onSuccess: () => {
+        form.reset();
+        // The list is rendered on the server: fetch it again with the new
+        // review and average, keeping focus and scroll where they are.
+        router.refresh();
+      },
+    }),
+  );
+
+  const { error, isPending, isSuccess } = createFeedback;
+
+  function onSubmit(values: ProductFeedbackFormValues) {
+    if (isPending) return;
+    createFeedback.mutate({ ...values, productId });
+  }
+
+  return (
+    <form
+      noValidate
+      // An invalid attempt clears the result of the previous one, so a success
+      // message never shows next to field errors.
+      onSubmit={form.handleSubmit(onSubmit, () => createFeedback.reset())}
+    >
+      <FieldGroup>
+        <p className="text-sm text-muted-foreground">
+          Todos os campos são obrigatórios.
+        </p>
+        <RatingField control={form.control} />
+        <CommentField control={form.control} />
+
+        {error && (
+          <Alert
+            variant="destructive"
+            className="*:data-[slot=alert-description]:text-destructive"
+          >
+            <CircleAlert aria-hidden="true" />
+            <AlertTitle>Erro ao enviar a avaliação</AlertTitle>
+            <AlertDescription>
+              {error.data?.code === "UNAUTHORIZED" ? (
+                <SessionExpiredMessage />
+              ) : error.data?.code === "NOT_FOUND" ? (
+                error.message
+              ) : (
+                // Network failures carry a technical message in English.
+                FALLBACK_ERROR_MESSAGE
+              )}
+            </AlertDescription>
+          </Alert>
+        )}
+
+        <Button
+          type="submit"
+          size="lg"
+          className="h-11 w-full rounded-xl px-6 text-base sm:w-fit"
+          disabled={isPending}
+          focusableWhenDisabled
+        >
+          {isPending ? "Enviando avaliação…" : "Enviar avaliação"}
+        </Button>
+
+        {/* Status message (NBR 17225 5.13.8, WCAG 4.1.3). It stays in the DOM
+            so screen readers notice when its content changes. */}
+        <output aria-live="polite" className="text-sm empty:hidden">
+          {isPending && <span className="sr-only">Enviando avaliação…</span>}
+          {isSuccess && (
+            <span className="flex items-start gap-1.5 font-medium">
+              <CircleCheck
+                aria-hidden="true"
+                className="mt-0.5 size-4 shrink-0 text-primary"
+              />
+              Avaliação enviada com sucesso.
+            </span>
+          )}
+        </output>
+      </FieldGroup>
+    </form>
+  );
+}
+
+/** Opens a new tab so the text typed in this form is not lost. */
+function SessionExpiredMessage() {
+  return (
+    <>
+      <span className="block">
+        Sua sessão expirou. Acesse a plataforma em uma nova aba, volte a esta
+        página e envie a avaliação novamente. O conteúdo preenchido foi mantido.
+      </span>
+      <a
+        href="/auth/sign-in"
+        target="_blank"
+        rel="noopener"
+        className="inline-flex min-h-11 items-center font-medium"
+      >
+        Acessar a plataforma (abre em nova aba)
+      </a>
+    </>
+  );
+}
