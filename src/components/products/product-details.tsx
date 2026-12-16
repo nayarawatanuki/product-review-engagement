@@ -1,6 +1,5 @@
-import Image from "next/image";
-
 import { StarRating } from "@/components/feedback/star-rating";
+import { ProductImage } from "@/components/products/product-image";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { MAX_SCORE } from "@/lib/validation/product-feedback";
@@ -17,19 +16,7 @@ export function ProductDetails({ product }: { product: Product }) {
       aria-labelledby="product-name"
       className="grid gap-8 md:grid-cols-2 md:items-center lg:gap-12"
     >
-      {/* Fixed ratio: the space is reserved before the image arrives. */}
-      <div className="relative aspect-square overflow-hidden rounded-3xl border bg-card max-md:max-h-96 max-md:w-full">
-        {/* Images come from any host, so they skip the Next.js optimizer:
-            allowing every host would let anyone use our server as a proxy. */}
-        <Image
-          src={product.imageUrl}
-          alt={`Imagem do produto ${product.name}`}
-          fill
-          unoptimized
-          loading="eager"
-          className="object-contain p-4"
-        />
-      </div>
+      <ProductImage src={product.imageUrl} name={product.name} eager />
 
       <div className="min-w-0">
         <h1

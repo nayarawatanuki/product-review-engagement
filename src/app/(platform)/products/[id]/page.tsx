@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { io } from "next/cache";
 import { notFound } from "next/navigation";
 import { cache, type ReactNode, Suspense } from "react";
 
@@ -13,11 +12,7 @@ import { listProductFeedbacks } from "@/server/feedbacks/list-product-feedbacks"
 import { getProductById } from "@/server/products/get-product-by-id";
 
 // One query per request, shared by the metadata and the page.
-const getProduct = cache(async (id: string) => {
-  // Keeps the query out of prefetches: see `listProductFeedbacks`.
-  await io();
-  return getProductById(id);
-});
+const getProduct = cache(getProductById);
 
 type ProductPageProps = PageProps<"/products/[id]">;
 
@@ -95,7 +90,7 @@ function ProductSkeleton() {
         aria-hidden="true"
         className="grid gap-8 md:grid-cols-2 md:items-center lg:gap-12"
       >
-        <Skeleton className="aspect-square rounded-3xl max-md:max-h-96 max-md:w-full" />
+        <Skeleton className="aspect-4/3 rounded-2xl" />
         <div>
           <Skeleton className="h-10 w-3/4" />
           <Skeleton className="mt-4 h-6 w-1/2" />
