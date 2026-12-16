@@ -60,28 +60,26 @@ export default function HomePage() {
           />
         </div>
 
-        <div className="mt-10 flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
-          {/* The minimum height reserves the space while the numbers load. */}
-          <div className="min-h-16">
-            <Suspense>
-              <PlatformStats />
-            </Suspense>
-          </div>
-          {/* On phones, the buttons take the whole line instead. */}
-          <div className="flex w-full flex-col gap-3 sm:ml-auto sm:w-auto sm:flex-row">
-            <Link
-              href="/products"
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "h-11 rounded-xl px-5 text-base",
-              )}
-            >
-              Ver produtos
-            </Link>
-            <Suspense>
-              <CreateAccountLink />
-            </Suspense>
-          </div>
+        {/* The minimum height reserves the space while the numbers load. */}
+        <div className="mt-10 min-h-16">
+          <Suspense>
+            <PlatformStats />
+          </Suspense>
+        </div>
+        {/* On phones, the buttons take the whole line instead. */}
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-end">
+          <Link
+            href="/products"
+            className={cn(
+              buttonVariants({ size: "lg" }),
+              "h-11 rounded-xl px-5 text-base",
+            )}
+          >
+            Ver produtos
+          </Link>
+          <Suspense>
+            <CreateAccountLink />
+          </Suspense>
         </div>
       </section>
 
