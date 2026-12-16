@@ -21,7 +21,15 @@ export const publicProcedure = t.procedure;
 
 /** Requires a session: `ctx.account` is the signed-in account, else 401. */
 export const protectedProcedure = t.procedure.use(async ({ next }) => {
-  const account = await getCurrentAccount();
+  const account = await getCurrentAccount().catch((cause) => {
+    // Wrapped so the database message never reaches the response.
+    throw new TRPCError({
+      code: "INTERNAL_SERVER_ERROR",
+      message:
+        "Não foi possível verificar sua conta. Tente novamente em alguns instantes.",
+      cause,
+    });
+  });
   if (!account) {
     throw new TRPCError({
       code: "UNAUTHORIZED",
