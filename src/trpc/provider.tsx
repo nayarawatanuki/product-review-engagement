@@ -11,10 +11,20 @@ export const { TRPCProvider, useTRPC } = createTRPCContext<AppRouter>();
 
 let browserQueryClient: QueryClient | undefined;
 
+// By default, React Query holds requests while offline and sends them later:
+// forms would stay busy with no message. Try anyway, so the error is shown.
+const createQueryClient = () =>
+  new QueryClient({
+    defaultOptions: {
+      queries: { networkMode: "always" },
+      mutations: { networkMode: "always" },
+    },
+  });
+
 function getQueryClient() {
   // Isolate each server render and keep a single cache in the browser.
-  if (typeof window === "undefined") return new QueryClient();
-  browserQueryClient ??= new QueryClient();
+  if (typeof window === "undefined") return createQueryClient();
+  browserQueryClient ??= createQueryClient();
   return browserQueryClient;
 }
 
