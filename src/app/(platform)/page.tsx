@@ -4,6 +4,7 @@ import { Suspense } from "react";
 
 import { BowIcon } from "@/components/brand/bow-icon";
 import { CreateAccountLink } from "@/components/home/create-account-link";
+import { PlatformStats } from "@/components/home/platform-stats";
 import { RecentProducts } from "@/components/home/recent-products";
 import { ProductListSkeleton } from "@/components/products/product-list-skeleton";
 import { buttonVariants } from "@/components/ui/button";
@@ -68,6 +69,12 @@ export default function HomePage() {
             </Link>
             <Suspense>
               <CreateAccountLink />
+            </Suspense>
+          </div>
+          {/* The minimum height reserves the space while the numbers load. */}
+          <div className="mt-10 min-h-16">
+            <Suspense>
+              <PlatformStats />
             </Suspense>
           </div>
         </div>
