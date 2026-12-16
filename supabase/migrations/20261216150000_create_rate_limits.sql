@@ -13,6 +13,8 @@ create index rate_limits_reset_at_idx on public.rate_limits (reset_at);
 -- policies plus revoked grants keeps the table closed to the public Data API.
 alter table public.rate_limits enable row level security;
 revoke all on table public.rate_limits from anon, authenticated;
+-- Not every Supabase project grants this to the server by default.
+grant select, insert, update, delete on table public.rate_limits to service_role;
 
 -- Counts one attempt for each key, in order, and returns how many seconds to
 -- wait (0 when allowed). It counts and checks in one statement, so parallel
