@@ -26,12 +26,13 @@ O workflow `import-products.json` roda todo dia à meia-noite. Ele lê os [mais 
 - **Página e seletores:** as classes `dcl-*` da aula não existem mais na Amazon.
 - **Link do produto:** é montado com o código do produto (`/dp/<código>`), porque o link da página é relativo e cheio de parâmetros de rastreamento.
 - **Repetição:** produtos já enviados não são cadastrados de novo. O histórico fica no n8n, então se perde se o volume `n8n_data` for apagado ou o workflow for recriado.
+- **Novas tentativas:** os produtos são cadastrados um por vez. Assim, uma falha repete só o produto que falhou, e não os que já foram cadastrados.
 - **Laço fora do ar:** o fluxo para antes de marcar qualquer produto como enviado.
 
 
 ## ⚠️ Limites
 
 - Se a Amazon mudar a página, o nó "Montar produtos" falha com um aviso. Nesse caso, atualize os seletores em "Extrair produtos".
-- Se um cadastro falhar depois de três tentativas, os produtos que faltavam não são reenviados. Para tentar de novo, limpe o histórico do nó "Só produtos novos".
+- Se um cadastro falhar depois de três tentativas, os outros produtos são cadastrados mesmo assim, e o fluxo termina com um aviso no nó "Conferir cadastros". O produto que falhou não é reenviado: cadastre-o pela API, como no [README principal](../README.md#-rodar-o-projeto). Limpar o histórico do nó "Só produtos novos" reenviaria todos.
 - Ler páginas da Amazon serve para estudo. Para uso comercial, use a API oficial de afiliados.
 - Com `PRODUCTS_ADMIN_KEY` configurada, como em produção, o nó "Cadastrar no Laço" precisa enviar o header `x-admin-key`.
