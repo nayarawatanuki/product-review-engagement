@@ -42,6 +42,7 @@ Tecnologias previstas para esta camada.
 ## ☁️ Infraestrutura
 
 - Vercel: Hospedar tanto o servidor (API) quanto cliente (SPA), na região do banco (`gru1`, São Paulo)
+- GitHub Pages: Hospedar a vitrine, o mesmo app em versão estática, com dados fixos e `localStorage`
 
 
 ## ⚡ Automação
