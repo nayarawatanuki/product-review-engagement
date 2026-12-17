@@ -5,6 +5,7 @@ import { cache, type ReactNode, Suspense } from "react";
 import { FeedbackForm } from "@/components/feedback/feedback-form";
 import { FeedbackList } from "@/components/feedback/feedback-list";
 import { SignInPrompt } from "@/components/feedback/sign-in-prompt";
+import { AiSummary } from "@/components/products/ai-summary";
 import { ProductDetails } from "@/components/products/product-details";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getCurrentAccount } from "@/server/auth/current-account";
@@ -47,13 +48,25 @@ async function ProductContent({ params }: Pick<ProductPageProps, "params">) {
 
   return (
     <>
-      <ProductDetails product={product} />
+      {/* The summary changes after a review is sent. Without anchors up here,
+          the browser holds the reviews and the form in place instead. */}
+      <div className="[overflow-anchor:none]">
+        <ProductDetails product={product} />
+        {product.aiSummary && <AiSummary summary={product.aiSummary} />}
+      </div>
       <ProductSection id="feedbacks-title" title="Avaliações">
         <FeedbackList feedbacks={feedbacks} />
       </ProductSection>
       <ProductSection id="new-feedback-title" title="Nova avaliação">
         <div className="rounded-2xl border bg-card p-5 sm:p-8">
-          {account ? <FeedbackForm productId={product.id} /> : <SignInPrompt />}
+          {account ? (
+            <FeedbackForm
+              productId={product.id}
+              aiSummary={product.aiSummary}
+            />
+          ) : (
+            <SignInPrompt />
+          )}
         </div>
       </ProductSection>
     </>
