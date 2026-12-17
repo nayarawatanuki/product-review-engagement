@@ -30,14 +30,13 @@ const products: ShowcaseProduct[] = [
     aiSummary: null,
   },
   {
-    id: "glossier-you-soie",
-    name: "Glossier You Soie",
-    description:
-      "Perfume solar e cremoso, com notas de bergamota e leite de arroz.",
+    id: "glossier-creme-de-you",
+    name: "Glossier Crème de You",
+    description: "Creme corporal hidratante, com o perfume Glossier You.",
     imageUrl: shopify(
-      "0627/9164/7477/files/new-glossier-fragrance-you-soie-carousel-01.jpg?v=1773944820",
+      "0627/9164/7477/files/glossier-cremedeyou-01.png?v=1762201484",
     ),
-    externalLink: "https://www.glossier.com/products/glossier-you-soie",
+    externalLink: "https://www.glossier.com/products/creme-de-you",
     aiSummary: null,
   },
   {
