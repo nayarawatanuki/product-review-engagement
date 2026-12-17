@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { CircleAlert, CircleCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { CommentField } from "@/components/feedback/comment-field";
@@ -21,8 +21,14 @@ import { useTRPC } from "@/trpc/provider";
 const FALLBACK_ERROR_MESSAGE =
   "Não foi possível enviar a avaliação. Tente novamente em alguns instantes.";
 
-export function FeedbackForm({ productId }: { productId: string }) {
+// The AI summary is written after the response, usually within 2 seconds.
+const SUMMARY_REFRESH_DELAY = 4_000;
+
+type FeedbackFormProps = { productId: string; aiSummary: string | null };
+
+export function FeedbackForm({ productId, aiSummary }: FeedbackFormProps) {
   const router = useRouter();
+  const [previousSummary, setPreviousSummary] = useState(aiSummary);
   const trpc = useTRPC();
 
   const form = useForm<ProductFeedbackFormValues>({
@@ -48,8 +54,16 @@ export function FeedbackForm({ productId }: { productId: string }) {
   // or with an old result; a comment not sent yet is kept on purpose.
   useLayoutEffect(() => resetStatus, [resetStatus]);
 
+  // Shows the new summary without a reload. A slower one waits for the next visit.
+  useEffect(() => {
+    if (!isSuccess) return;
+    const timer = setTimeout(() => router.refresh(), SUMMARY_REFRESH_DELAY);
+    return () => clearTimeout(timer);
+  }, [isSuccess, router]);
+
   function onSubmit(values: ProductFeedbackFormValues) {
     if (isPending) return;
+    setPreviousSummary(aiSummary);
     createFeedback.mutate({ ...values, productId });
   }
 
@@ -108,6 +122,8 @@ export function FeedbackForm({ productId }: { productId: string }) {
                 className="mt-0.5 size-4 shrink-0 text-primary"
               />
               Avaliação enviada com sucesso.
+              {aiSummary !== previousSummary &&
+                " O resumo das avaliações foi atualizado."}
             </span>
           )}
         </output>
