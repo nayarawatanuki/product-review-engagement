@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   cacheComponents: true,
   partialPrefetching: true,
+  pageExtensions: ["platform.tsx", "tsx", "ts"],
   turbopack: {
     rules: {
       "*.css": {
