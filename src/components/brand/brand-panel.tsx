@@ -1,10 +1,4 @@
-import {
-  ArrowDown,
-  ChartColumn,
-  Sparkles,
-  Star,
-  TrendingUp,
-} from "lucide-react";
+import { ArrowDown, MessageCircle, Sparkles, Star } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
@@ -12,21 +6,22 @@ import { cn } from "@/lib/utils";
 
 import { Logo } from "./logo";
 
+// Only what the platform already does.
 const highlights = [
   {
-    icon: ChartColumn,
-    title: "Análise em tempo real",
-    description: "Acompanhe as avaliações conforme são publicadas.",
+    icon: Star,
+    title: "Nota média",
+    description: "Veja a nota geral de cada produto.",
+  },
+  {
+    icon: MessageCircle,
+    title: "Avaliações da comunidade",
+    description: "Leia os comentários de cada produto.",
   },
   {
     icon: Sparkles,
-    title: "Inteligência artificial",
-    description: "Consulte resumos das opiniões da comunidade.",
-  },
-  {
-    icon: TrendingUp,
-    title: "Relatórios detalhados",
-    description: "Identifique tendências e padrões por produto.",
+    title: "Resumo com IA",
+    description: "Consulte a opinião geral em poucas linhas.",
   },
 ];
 
