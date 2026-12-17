@@ -6,6 +6,8 @@
 
 <p align="center"><strong>Um laço entre quem já usou e quem vai escolher.</strong></p>
 
+<p align="center"><a href="https://product-review-engagement.vercel.app">Acessar o Laço</a></p>
+
 O Laço é uma plataforma de avaliação de produtos. Qualquer pessoa consulta os produtos e as avaliações. Quem tem conta também avalia, com nota de 1 a 5 e comentário.
 
 É o projeto prático do módulo de engajamento da pós-graduação em Engenharia de IA da Coders University, desenvolvido a partir de especificações (SDD, _Spec-Driven Development_).
@@ -19,6 +21,7 @@ O Laço é uma plataforma de avaliação de produtos. Qualquer pessoa consulta o
 - [Rodar o projeto](#-rodar-o-projeto)
 - [Automação com n8n](#-automação-com-n8n)
 - [Resumo com IA](#-resumo-com-ia)
+- [Publicação](#️-publicação)
 - [Como o projeto funciona](#️-como-o-projeto-funciona)
 - [Segurança](#-segurança)
 - [Acessibilidade](#-acessibilidade)
@@ -34,9 +37,9 @@ O Laço é uma plataforma de avaliação de produtos. Qualquer pessoa consulta o
 | Página inicial, lista de produtos e detalhes | ✅ Pronta |
 | Avaliações com nota e comentário | ✅ Pronta |
 | Importação de produtos com n8n | ✅ Pronta, em ambiente local |
-| Resumo das avaliações com IA (Mastra) | ✅ Pronto, em ambiente local |
+| Resumo das avaliações com IA (Mastra) | ✅ Pronto |
 | Acessibilidade | ✅ Revisada no código e testada com zoom de até 400%. Falta o teste com leitor de tela |
-| Publicação na Vercel | ⏳ Pendente |
+| Publicação na Vercel | ✅ [No ar](https://product-review-engagement.vercel.app) |
 
 O andamento detalhado fica na [issue #1](https://github.com/nayarawatanuki/product-review-engagement/issues/1).
 
@@ -77,7 +80,7 @@ O andamento detalhado fica na [issue #1](https://github.com/nayarawatanuki/produ
    | `SUPABASE_URL` | Endereço do projeto no Supabase |
    | `SUPABASE_SECRET_KEY` | Chave secreta, usada só no servidor |
    | `SESSION_SECRET` | Assina o cookie de sessão. Gere com `openssl rand -base64 32` |
-   | `PRODUCTS_ADMIN_KEY` | Protege o cadastro de produtos. Opcional em desenvolvimento, necessária em produção |
+   | `PRODUCTS_ADMIN_KEY` | Protege o cadastro de produtos. Sem ela, o cadastro fica aberto em desenvolvimento e fechado em produção |
    | `GROQ_API_KEY` | Gera os resumos com IA. Opcional: sem ela, a plataforma funciona sem novos resumos. Crie em [console.groq.com](https://console.groq.com/keys) |
 
    Nenhuma delas pode ter o prefixo `NEXT_PUBLIC_`, que as enviaria ao navegador.
@@ -142,6 +145,16 @@ Cada nova avaliação atualiza um resumo curto na página do produto, identifica
 Se a IA falhar, a avaliação é publicada do mesmo jeito, e o resumo anterior continua na página. A próxima avaliação do produto tenta de novo.
 
 O agente usa o [Mastra](https://mastra.ai) com o modelo aberto `gpt-oss-120b`, da OpenAI, hospedado no [Groq](https://groq.com). A aula usa o `gpt-4o-mini`, que a OpenAI [desliga em 14 de janeiro de 2027](https://developers.openai.com/api/docs/deprecations).
+
+
+## ☁️ Publicação
+
+A plataforma roda na [Vercel](https://product-review-engagement.vercel.app). Cada merge na `main` publica uma nova versão, e cada pull request ganha um endereço próprio para revisão.
+
+- **Região:** o `vercel.json` mantém o servidor em São Paulo (`gru1`), a mesma região do banco. Cada página consulta o banco, então a distância entre os dois vira espera.
+- **Variáveis:** ficam só no projeto da Vercel. A `SESSION_SECRET` de produção é diferente da usada em desenvolvimento.
+- **Cadastro de produtos:** fechado no endereço público, porque a `PRODUCTS_ADMIN_KEY` não foi configurada lá. O n8n roda localmente e grava pelo Laço local, no mesmo banco.
+- **Banco compartilhado:** produção, revisão e desenvolvimento usam o mesmo banco. Uma avaliação feita em qualquer um deles aparece em todos.
 
 
 ## 🏗️ Como o projeto funciona

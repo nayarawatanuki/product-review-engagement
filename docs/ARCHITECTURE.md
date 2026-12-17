@@ -41,7 +41,7 @@ Tecnologias previstas para esta camada.
 
 ## ☁️ Infraestrutura
 
-- Vercel: Hospedar tanto o servidor (API) quanto cliente (SPA)
+- Vercel: Hospedar tanto o servidor (API) quanto cliente (SPA), na região do banco (`gru1`, São Paulo)
 
 
 ## ⚡ Automação
