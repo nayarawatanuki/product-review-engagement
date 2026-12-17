@@ -6,7 +6,7 @@ const PLACEHOLDERS = ["first", "second", "third", "fourth", "fifth", "sixth"];
 export function ProductListSkeleton({ count = PLACEHOLDERS.length }) {
   return (
     <>
-      <p className="sr-only">Carregando produtos…</p>
+      <output className="sr-only">Carregando produtos…</output>
       <div aria-hidden="true">
         <ProductGrid>
           {PLACEHOLDERS.slice(0, count).map((placeholder) => (

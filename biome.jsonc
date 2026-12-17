@@ -22,7 +22,12 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "preset": "recommended"
+      "preset": "recommended",
+      "a11y": {
+        // Safari with VoiceOver stops announcing a list that has no markers,
+        // which Tailwind removes, unless it has `role="list"`.
+        "noRedundantRoles": "off"
+      }
     },
     "domains": {
       "next": "recommended",

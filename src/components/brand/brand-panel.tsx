@@ -70,7 +70,10 @@ export function BrandPanel({
         </p>
       </div>
 
-      <ul className="relative mt-6 grid gap-x-6 gap-y-3 pb-8 sm:mt-8 sm:gap-y-4 sm:pb-10 lg:pb-0 xl:grid-cols-3">
+      <ul
+        role="list"
+        className="relative mt-6 grid gap-x-6 gap-y-3 pb-8 sm:mt-8 sm:gap-y-4 sm:pb-10 lg:pb-0 xl:grid-cols-3"
+      >
         {highlights.map(({ icon: Icon, title, description }) => (
           <li key={title} className="flex gap-3 xl:flex-col xl:gap-2">
             <Icon
