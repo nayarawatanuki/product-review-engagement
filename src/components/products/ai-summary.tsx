@@ -1,14 +1,22 @@
 import { Sparkles } from "lucide-react";
 
 /** Says in words that AI wrote it: the icon is only decoration. */
-export function AiSummary({ summary }: { summary: string }) {
+export function AiSummary({
+  productId,
+  summary,
+}: {
+  productId: string;
+  summary: string;
+}) {
+  const titleId = `ai-summary-${productId}`;
+
   return (
     <section
-      aria-labelledby="ai-summary-title"
+      aria-labelledby={titleId}
       className="mt-12 rounded-2xl border border-primary bg-accent p-5 sm:p-8"
     >
       <h2
-        id="ai-summary-title"
+        id={titleId}
         className="flex items-center gap-2.5 font-heading text-2xl font-medium tracking-tight"
       >
         <Sparkles aria-hidden="true" className="size-5 shrink-0 text-primary" />

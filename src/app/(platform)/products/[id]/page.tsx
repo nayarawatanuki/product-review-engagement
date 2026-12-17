@@ -46,18 +46,22 @@ async function ProductContent({ params }: Pick<ProductPageProps, "params">) {
 
   if (!product) notFound();
 
+  // Ids carry the product id because Next.js keeps visited pages hidden in the
+  // same document, where a repeated id could name a section after another product.
   return (
     <>
       {/* The summary changes after a review is sent. Without anchors up here,
           the browser holds the reviews and the form in place instead. */}
       <div className="[overflow-anchor:none]">
         <ProductDetails product={product} />
-        {product.aiSummary && <AiSummary summary={product.aiSummary} />}
+        {product.aiSummary && (
+          <AiSummary productId={product.id} summary={product.aiSummary} />
+        )}
       </div>
-      <ProductSection id="feedbacks-title" title="Avaliações">
+      <ProductSection id={`feedbacks-${product.id}`} title="Avaliações">
         <FeedbackList feedbacks={feedbacks} />
       </ProductSection>
-      <ProductSection id="new-feedback-title" title="Nova avaliação">
+      <ProductSection id={`new-feedback-${product.id}`} title="Nova avaliação">
         <div className="rounded-2xl border bg-card p-5 sm:p-8">
           {account ? (
             <FeedbackForm
