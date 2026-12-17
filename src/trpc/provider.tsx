@@ -5,7 +5,9 @@ import { createTRPCClient, httpLink } from "@trpc/client";
 import { createTRPCContext } from "@trpc/tanstack-react-query";
 import { type ReactNode, useState } from "react";
 
+import { isShowcase } from "@/config/site";
 import type { AppRouter } from "@/server/api/root";
+import { showcaseLink } from "@/showcase/trpc-link";
 
 export const { TRPCProvider, useTRPC } = createTRPCContext<AppRouter>();
 
@@ -34,7 +36,7 @@ export function TRPCReactProvider({ children }: { children: ReactNode }) {
     createTRPCClient<AppRouter>({
       // `httpLink` (not batching) keeps one request per call:
       // POST /api/v1/<procedure> with the input as the JSON body.
-      links: [httpLink({ url: "/api/v1" })],
+      links: [isShowcase ? showcaseLink : httpLink({ url: "/api/v1" })],
     }),
   );
 

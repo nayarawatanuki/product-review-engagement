@@ -1,5 +1,7 @@
 import { Sparkles } from "lucide-react";
 
+import { isShowcase } from "@/config/site";
+
 /** Says in words that AI wrote it: the icon is only decoration. */
 export function AiSummary({
   productId,
@@ -26,6 +28,8 @@ export function AiSummary({
       <p className="mt-4 max-w-prose text-base wrap-anywhere">{summary}</p>
       <p className="mt-4 text-sm text-accent-foreground">
         Gerado por IA. Pode conter erros.
+        {isShowcase &&
+          " Nesta demonstração, ele não muda com novas avaliações."}
       </p>
     </section>
   );

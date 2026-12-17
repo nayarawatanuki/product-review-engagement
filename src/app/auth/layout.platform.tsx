@@ -1,9 +1,11 @@
+import type { ReactNode } from "react";
+
 import { BrandPanel } from "@/components/brand/brand-panel";
 import { Logo } from "@/components/brand/logo";
 
 const CONTENT_ID = "auth-content";
 
-export default function AuthLayout({ children }: LayoutProps<"/auth">) {
+export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
     // Small viewports stack the panel and the form, one screen each. Pages
     // marked with `data-skip-intro` (results, not forms) show only their content.

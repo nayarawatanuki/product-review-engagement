@@ -4,6 +4,7 @@ import { Suspense } from "react";
 
 import { ProductList } from "@/components/products/product-list";
 import { ProductListSkeleton } from "@/components/products/product-list-skeleton";
+import { isShowcase } from "@/config/site";
 import { listProducts } from "@/server/products/list-products";
 
 export const metadata: Metadata = {
@@ -30,7 +31,7 @@ export default function ProductsPage() {
 
 async function FirstProducts() {
   // Always fetched on the visit, never during the build (CI has no database).
-  await connection();
+  if (!isShowcase) await connection();
 
   const firstPage = await listProducts().catch((error) => {
     console.error("[products]", error);

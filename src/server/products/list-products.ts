@@ -1,9 +1,11 @@
 import "server-only";
 
+import { isShowcase } from "@/config/site";
 import type { ProductCursor } from "@/lib/validation/product";
 import type { Product } from "@/server/products/get-product-by-id";
 import { PRODUCT_COLUMNS } from "@/server/products/product-columns";
 import { getSupabaseAdmin } from "@/server/supabase";
+import { showcaseProducts } from "@/showcase/products";
 
 const PAGE_SIZE = 12;
 
@@ -21,6 +23,10 @@ export async function listProducts(
   cursor?: ProductCursor | null,
   pageSize = PAGE_SIZE,
 ): Promise<ProductPage> {
+  if (isShowcase) {
+    return { products: showcaseProducts.slice(0, pageSize), nextCursor: null };
+  }
+
   let query = getSupabaseAdmin()
     .from("products")
     .select(PRODUCT_COLUMNS)

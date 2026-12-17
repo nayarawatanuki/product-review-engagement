@@ -13,7 +13,8 @@ const links = [
  * so this must be rendered inside a `<Suspense>` boundary.
  */
 export function SiteNav() {
-  return <SiteNavLinks pathname={usePathname()} />;
+  // Addresses end with a slash on GitHub Pages.
+  return <SiteNavLinks pathname={usePathname().replace(/(.)\/$/, "$1")} />;
 }
 
 /** Without `pathname`, it is the fallback: same links, none of them marked. */

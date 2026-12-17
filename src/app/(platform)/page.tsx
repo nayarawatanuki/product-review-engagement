@@ -8,8 +8,9 @@ import { PlatformStats } from "@/components/home/platform-stats";
 import { RecentProducts } from "@/components/home/recent-products";
 import { ProductListSkeleton } from "@/components/products/product-list-skeleton";
 import { buttonVariants } from "@/components/ui/button";
-import { siteConfig } from "@/config/site";
+import { isShowcase, siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
+import { ShowcaseStats } from "@/showcase/showcase-stats";
 
 export const metadata: Metadata = {
   title: { absolute: `${siteConfig.name} | Avaliações de produtos` },
@@ -30,7 +31,7 @@ const steps = [
   },
   {
     title: "Publicar uma avaliação",
-    description: "Com uma conta, é possível dar uma nota de 1 a 5 e comentar.",
+    description: `Com ${isShowcase ? "o seu nome" : "uma conta"}, é possível dar uma nota de 1 a 5 e comentar.`,
   },
 ];
 
@@ -63,7 +64,7 @@ export default function HomePage() {
         {/* The minimum height reserves the space while the numbers load. */}
         <div className="mt-8 min-h-16">
           <Suspense>
-            <PlatformStats />
+            {isShowcase ? <ShowcaseStats /> : <PlatformStats />}
           </Suspense>
         </div>
         {/* On phones, the buttons take the whole line instead. */}
@@ -77,9 +78,11 @@ export default function HomePage() {
           >
             Ver produtos
           </Link>
-          <Suspense>
-            <CreateAccountLink />
-          </Suspense>
+          {!isShowcase && (
+            <Suspense>
+              <CreateAccountLink />
+            </Suspense>
+          )}
         </div>
       </section>
 

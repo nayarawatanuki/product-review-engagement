@@ -2,7 +2,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { Logo } from "@/components/brand/logo";
-import { siteConfig } from "@/config/site";
+import { isShowcase, siteConfig } from "@/config/site";
+import { VisitorStatus } from "@/showcase/visitor-status";
 
 import { AccountStatus, AccountStatusSkeleton } from "./account-status";
 import { SiteNav, SiteNavLinks } from "./site-nav";
@@ -23,7 +24,7 @@ export function SiteHeader() {
           <SiteNav />
         </Suspense>
         <Suspense fallback={<AccountStatusSkeleton />}>
-          <AccountStatus />
+          {isShowcase ? <VisitorStatus /> : <AccountStatus />}
         </Suspense>
       </div>
     </header>

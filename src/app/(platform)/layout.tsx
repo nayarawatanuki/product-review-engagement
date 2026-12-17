@@ -1,6 +1,8 @@
 import { SiteHeader } from "@/components/layout/site-header";
 import { buttonVariants } from "@/components/ui/button";
+import { isShowcase } from "@/config/site";
 import { cn } from "@/lib/utils";
+import { ShowcaseNotice } from "@/showcase/showcase-notice";
 
 const CONTENT_ID = "content";
 
@@ -17,6 +19,7 @@ export default function PlatformLayout({ children }: LayoutProps<"/">) {
       >
         Pular para o conteúdo
       </a>
+      {isShowcase && <ShowcaseNotice />}
       <SiteHeader />
       <main
         id={CONTENT_ID}

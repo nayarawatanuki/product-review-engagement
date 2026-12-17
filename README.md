@@ -6,7 +6,7 @@
 
 <p align="center"><strong>Um laço entre quem já usou e quem vai escolher.</strong></p>
 
-<p align="center"><a href="https://product-review-engagement.vercel.app">Acessar o Laço</a></p>
+<p align="center"><a href="https://product-review-engagement.vercel.app">Acessar o Laço</a> · <a href="https://nayarawatanuki.github.io/product-review-engagement/">Experimentar a vitrine, sem criar conta</a></p>
 
 O Laço é uma plataforma de avaliação de produtos. Qualquer pessoa consulta os produtos e as avaliações. Quem tem conta também avalia, com nota de 1 a 5 e comentário.
 
@@ -40,6 +40,7 @@ O Laço é uma plataforma de avaliação de produtos. Qualquer pessoa consulta o
 | Resumo das avaliações com IA (Mastra) | ✅ Pronto |
 | Acessibilidade | ✅ Revisada no código e testada com zoom de até 400%. Falta o teste com leitor de tela |
 | Publicação na Vercel | ✅ [No ar](https://product-review-engagement.vercel.app) |
+| Vitrine no GitHub Pages | ✅ [No ar](https://nayarawatanuki.github.io/product-review-engagement/) |
 
 O andamento detalhado fica na [issue #1](https://github.com/nayarawatanuki/product-review-engagement/issues/1).
 
@@ -83,7 +84,7 @@ O andamento detalhado fica na [issue #1](https://github.com/nayarawatanuki/produ
    | `PRODUCTS_ADMIN_KEY` | Protege o cadastro de produtos. Sem ela, o cadastro fica aberto em desenvolvimento e fechado em produção |
    | `GROQ_API_KEY` | Gera os resumos com IA. Opcional: sem ela, a plataforma funciona sem novos resumos. Crie em [console.groq.com](https://console.groq.com/keys) |
 
-   Nenhuma delas pode ter o prefixo `NEXT_PUBLIC_`, que as enviaria ao navegador.
+   Nenhuma dessas pode ter o prefixo `NEXT_PUBLIC_`, que as enviaria ao navegador.
 
 4. Inicie e abra `http://localhost:3000`:
 
@@ -107,6 +108,7 @@ Os mesmos comandos rodam na CI, em cada pull request:
 bunx biome ci .
 bunx next typegen && bunx tsc --noEmit
 bun run build
+bun run build:showcase
 ```
 
 
@@ -155,6 +157,21 @@ A plataforma roda na [Vercel](https://product-review-engagement.vercel.app). Cad
 - **Variáveis:** ficam só no projeto da Vercel. A `SESSION_SECRET` de produção é diferente da usada em desenvolvimento.
 - **Cadastro de produtos:** fechado no endereço público, porque a `PRODUCTS_ADMIN_KEY` não foi configurada lá. O n8n roda localmente e grava pelo Laço local, no mesmo banco.
 - **Banco compartilhado:** produção, revisão e desenvolvimento usam o mesmo banco. Uma avaliação feita em qualquer um deles aparece em todos.
+
+### Vitrine no GitHub Pages
+
+A [vitrine](https://nayarawatanuki.github.io/product-review-engagement/) é o mesmo app, para experimentar o Laço só com o nome. A variável `NEXT_PUBLIC_SHOWCASE` escolhe de onde vêm os dados:
+
+| | Vercel | GitHub Pages |
+| --- | --- | --- |
+| Produtos | Banco de dados | Lista fixa, em `src/showcase/products.ts` |
+| Entrada | Conta com e-mail e senha | Só o nome |
+| Avaliações | Banco de dados | Navegador de quem visita (`localStorage`) |
+| Resumo com IA | Atualizado a cada avaliação | Copiado da plataforma, não muda |
+
+O GitHub Pages só entrega arquivos prontos, sem servidor. Por isso, os arquivos `.platform.tsx` ficam fora da vitrine, e os `.showcase.tsx`, fora da plataforma. As avaliações de exemplo são reais, copiadas da plataforma.
+
+Para gerar a vitrine na pasta `out`, use `bun run build:showcase`. O GitHub Actions faz isso e publica a cada merge na `main`.
 
 
 ## 🏗️ Como o projeto funciona
@@ -205,6 +222,7 @@ src/
   lib/         Validações usadas no cliente e no servidor
   mastra/      Agente de IA
   server/      Regras de negócio, sessão e acesso ao banco
+  showcase/    Dados e telas próprias da vitrine
   styles/      Tokens do tema
 ```
 
@@ -253,6 +271,7 @@ Cada funcionalidade passa por quatro etapas:
 | Página inicial e produtos | [home](specs/home.md) | [home](plans/home.md) |
 | Avaliações | [feedback](specs/feedback.md) | [feedback](plans/feedback.md) |
 | Resumo com IA | [ai-summary](specs/ai-summary.md) | [ai-summary](plans/ai-summary.md) |
+| Vitrine | [showcase](specs/showcase.md) | [showcase](plans/showcase.md) |
 
 
 ## 🤖 Como usei IA
