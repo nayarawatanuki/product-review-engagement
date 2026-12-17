@@ -57,6 +57,11 @@
   box-shadow: none;
 }
 
+/* Only skip links focus it, and it is not a control: no ring at the window edge. */
+main:focus-visible {
+  outline: none;
+}
+
 /*
  * Reduced motion (NBR 17225 5.15.2, WCAG 2.3.3): when the system asks for
  * less motion, transitions and animations end immediately and nothing moves.
