@@ -27,6 +27,11 @@ Como o projeto atende a pontos que já aparecem nas telas:
     - "Mostrar senhas" permite conferir o que foi digitado antes do envio.
     - Erros dizem o que está errado e como corrigir, junto ao campo.
 - **Mensagens de status (NBR 5.13.8):** estados como "Criando conta…" são anunciados por uma região `aria-live`, sem mover o foco.
+- **Leitores de tela:**
+    - Uma região `aria-live` fica sempre na página. Vazia, é escondida com `sr-only`, nunca com `hidden`, que a tiraria da árvore de acessibilidade.
+    - Listas sem marcador levam `role="list"`. Sem isso, o Safari com VoiceOver deixa de anunciá-las como listas.
+    - O `id` de um elemento da página de um produto inclui o código do produto. O Next.js mantém as páginas visitadas escondidas no mesmo documento, e `id` repetido pode dar a uma seção o nome de outro produto.
+    - O `main` recebe foco (`tabIndex={-1}`) para que os links de atalho movam o foco, não só a rolagem. É o único elemento sem indicador de foco, porque não é um controle.
 - **Área de acionamento (NBR 5.8.6):** todo elemento interativo tem no mínimo 44 × 44px. Em caixas de seleção, o rótulo envolve o campo e forma o alvo.
 - **Texto (NBR 5.12):**
     - Entrelinha mínima de 1,5. O tema já define isso para `text-xs` e `text-sm`.
@@ -34,7 +39,7 @@ Como o projeto atende a pontos que já aparecem nas telas:
     - Linhas de no máximo 80 caracteres.
     - Sem abreviações: escreva "por exemplo", não "ex.".
 - **Telas menores que 1024px:** tudo na vertical. O painel da marca ocupa a primeira tela, com um link para o formulário, que ocupa a seguinte. No celular, os cards ilustrativos do painel ficam ocultos para o link caber na primeira tela. Páginas de resultado, como "Conta criada", mostram só o próprio conteúdo (`data-skip-intro`).
-- **Espaçamento e zoom (NBR 5.10.4 e 5.12.7):** nada é cortado nem gera rolagem horizontal com o espaçamento de texto ampliado, em 320px de largura ou com zoom de 200%.
+- **Espaçamento e zoom (NBR 5.10.4 e 5.12.7):** nada é cortado nem gera rolagem horizontal com o espaçamento de texto ampliado, em 320px de largura ou com zoom de até 400%.
 - **Movimento (NBR 5.15.2):** com "reduzir movimento" ativado no sistema, transições e animações são desligadas.
 - **Idioma (NBR 5.13.3):** todo texto visível está em pt-BR, inclusive a página 404, que substitui a padrão do Next.
 
@@ -70,5 +75,6 @@ Tom corporativo: claro, objetivo e sem margem para ambiguidade. Sem gírias, exc
 - Base: shadcn/ui (`src/components/ui`), mantido como o CLI gera. Exceções no `button.tsx`, que devem ser reaplicadas se o componente for atualizado pelo CLI:
     - A variante `outline` usa `border-input` em vez de `border-border`, para a borda atingir 3:1.
     - A variante `default` usa `hover:bg-primary-hover` em vez de `hover:bg-primary/80`, para o hover não reduzir o contraste do texto.
+- Exceção no `field.tsx`, também a ser reaplicada: o `Field` não tem `role="group"`. Seria um grupo sem nome em volta de cada campo, um ruído para quem usa leitor de tela.
 - Personalização da marca: `src/components/brand` (logo, laço e painel da marca).
 - O nome e os textos da marca ficam em `src/config/site.ts`.
