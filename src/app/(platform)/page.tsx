@@ -85,7 +85,7 @@ export default function HomePage() {
 
       <section aria-labelledby="steps-title" className="mt-16">
         <SectionTitle id="steps-title">Como funciona</SectionTitle>
-        <ol className="mt-6 grid gap-x-6 gap-y-8 md:grid-cols-3">
+        <ol role="list" className="mt-6 grid gap-x-6 gap-y-8 md:grid-cols-3">
           {steps.map(({ title, description }, index) => (
             <li key={title} className="flex gap-4">
               <span

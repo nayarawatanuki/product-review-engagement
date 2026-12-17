@@ -18,7 +18,7 @@ export function FeedbackList({ feedbacks }: { feedbacks: ProductFeedback[] }) {
   }
 
   return (
-    <ul className="divide-y divide-border">
+    <ul role="list" className="divide-y divide-border">
       {feedbacks.map((feedback) => (
         <li key={feedback.id} className="py-6 first:pt-0 last:pb-0">
           <p className="font-medium wrap-anywhere">

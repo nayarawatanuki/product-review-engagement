@@ -20,6 +20,8 @@ export default function PlatformLayout({ children }: LayoutProps<"/">) {
       <SiteHeader />
       <main
         id={CONTENT_ID}
+        // Lets the link move the focus here, not only the scroll.
+        tabIndex={-1}
         className="mx-auto w-full max-w-6xl flex-1 px-5 py-10 sm:px-8"
       >
         {children}

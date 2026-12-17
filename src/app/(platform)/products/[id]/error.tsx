@@ -12,7 +12,7 @@ export default function ProductError({ retry }: { retry: () => void }) {
       <h1 className="font-heading text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
         Erro ao carregar o produto
       </h1>
-      <p className="mt-3 text-base text-muted-foreground">
+      <p role="alert" className="mt-3 text-base text-muted-foreground">
         Não foi possível carregar as informações do produto. Tente novamente em
         alguns instantes.
       </p>

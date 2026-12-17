@@ -53,12 +53,14 @@ export function SignUpForm() {
 
         // The client validates with the same schema, so this only happens if
         // both drift apart; show the server's messages on the right fields.
-        const fieldErrors = error.data?.fieldErrors ?? {};
-        for (const [field, messages] of Object.entries(fieldErrors)) {
-          if (messages?.[0]) {
-            form.setError(field as keyof SignUpInput, { message: messages[0] });
-          }
-        }
+        const fieldErrors = Object.entries(error.data?.fieldErrors ?? {});
+        fieldErrors.forEach(([field, messages], index) => {
+          form.setError(
+            field as keyof SignUpInput,
+            { message: messages?.[0] },
+            { shouldFocus: index === 0 },
+          );
+        });
       },
     }),
   );

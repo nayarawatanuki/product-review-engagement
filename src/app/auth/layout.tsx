@@ -14,6 +14,8 @@ export default function AuthLayout({ children }: LayoutProps<"/auth">) {
       />
       <main
         id={CONTENT_ID}
+        // Lets the link of the panel move the focus here, not only the scroll.
+        tabIndex={-1}
         className="flex min-h-svh flex-col items-center justify-center px-5 py-10 sm:px-8 lg:min-h-0"
       >
         <div className="w-full max-w-md">

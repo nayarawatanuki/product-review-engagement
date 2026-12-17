@@ -111,9 +111,10 @@ export function FeedbackForm({ productId, aiSummary }: FeedbackFormProps) {
           {isPending ? "Enviando avaliação…" : "Enviar avaliação"}
         </Button>
 
-        {/* Status message (NBR 17225 5.13.8, WCAG 4.1.3). It stays in the DOM
-            so screen readers notice when its content changes. */}
-        <output aria-live="polite" className="text-sm empty:hidden">
+        {/* Status message (NBR 17225 5.13.8, WCAG 4.1.3). It stays in
+            the accessibility tree while empty: screen readers may miss a
+            region that appears together with its content. */}
+        <output aria-live="polite" className="text-sm empty:sr-only">
           {isPending && <span className="sr-only">Enviando avaliação…</span>}
           {isSuccess && (
             <span className="flex items-start gap-1.5 font-medium">

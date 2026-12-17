@@ -10,7 +10,7 @@ O Laço é uma plataforma de avaliação de produtos. Qualquer pessoa consulta o
 
 É o projeto prático do módulo de engajamento da pós-graduação em Engenharia de IA da Coders University, desenvolvido a partir de especificações (SDD, _Spec-Driven Development_).
 
-![Página inicial do Laço, com o título "Um laço entre quem já usou e quem vai escolher", o total de produtos e de pessoas e os botões "Ver produtos" e "Criar conta".](docs/images/home.png)
+![Página inicial do Laço, com o título "Um laço entre quem já usou e quem vai escolher", os totais de avaliações, produtos e pessoas e os botões "Ver produtos" e "Criar conta".](docs/images/home.png)
 
 ### Índice
 
@@ -35,6 +35,7 @@ O Laço é uma plataforma de avaliação de produtos. Qualquer pessoa consulta o
 | Avaliações com nota e comentário | ✅ Pronta |
 | Importação de produtos com n8n | ✅ Pronta, em ambiente local |
 | Resumo das avaliações com IA (Mastra) | ✅ Pronto, em ambiente local |
+| Acessibilidade | ✅ Revisada no código e testada com zoom de até 400%. Falta o teste com leitor de tela |
 | Publicação na Vercel | ⏳ Pendente |
 
 O andamento detalhado fica na [issue #1](https://github.com/nayarawatanuki/product-review-engagement/issues/1).
@@ -130,7 +131,6 @@ O n8n roda em um container, onde `localhost` é o próprio container. Por isso, 
 A instalação, as diferenças em relação à aula e os limites estão no [guia do n8n](n8n/README.md). A leitura da página da Amazon serve para estudo. Para uso comercial, o caminho é a API oficial de afiliados.
 
 
-
 ## 🪄 Resumo com IA
 
 Cada nova avaliação atualiza um resumo curto na página do produto, identificado como conteúdo gerado por IA.
@@ -212,7 +212,14 @@ src/
 
 As referências são a [WCAG 2.2](https://www.w3.org/TR/WCAG22/), nos níveis A, AA e AAA, e a [ABNT NBR 17225](https://abnt.org.br/lancamento-da-abnt-nbr-17225/). Entre as regras do projeto estão contraste de texto de 7:1, áreas de toque de pelo menos 44 × 44px, foco visível, mensagens de status anunciadas e respeito à preferência por menos movimento.
 
-A verificação automática com axe-core não encontrou violações nas páginas testadas. **Ainda faltam** os testes no Safari e com o leitor de tela VoiceOver, então o projeto não declara conformidade completa.
+| O que foi verificado | Como | Resultado |
+| --- | --- | --- |
+| Zoom | Todas as páginas em larguras equivalentes a 200%, 300% e 400%, só com o texto em 200% e com o espaçamento de texto ampliado | Nada cortado e sem rolagem horizontal |
+| Regras automáticas | axe-core (A, AA e AAA) nas mesmas telas, incluindo formulários com erro, sem conexão e após o envio | Nenhuma violação |
+| Teclado | Links de atalho e foco no primeiro campo com erro | Foco no lugar esperado |
+| Leitor de tela | Revisão do código e da árvore de acessibilidade do Chrome: nomes, marcos, listas e mensagens de status | Corrigido no código, **sem teste com um leitor real** |
+
+Os testes rodaram no Chrome. **Não houve teste** no Safari, em um celular real nem com o VoiceOver, então o projeto não declara conformidade completa.
 
 As regras e exceções estão em [docs/DESIGN.md](docs/DESIGN.md).
 
@@ -243,8 +250,9 @@ Usei o Claude Code como parceiro de engenharia. Ele transformou as specs em plan
 | --- | --- |
 | Planos e código | Revisão dos planos antes do código e CI em cada pull request |
 | Sessão e limite de tentativas | Simulação de ataques, como cookie copiado e muitas tentativas em paralelo |
-| Interface e acessibilidade | Navegação no Chrome e axe-core em três larguras de tela |
+| Interface e acessibilidade | Navegação no Chrome, zoom de até 400% e axe-core em todas as páginas |
 | Automação com n8n | Execução real, repetida para confirmar que os produtos não se duplicam |
+| Resumo com IA | Avaliações positivas, negativas, mistas e com tentativa de manipulação, além de falhas da IA |
 
 
 ## 👩‍💻 Autoria

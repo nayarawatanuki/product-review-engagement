@@ -11,16 +11,18 @@ const averageFormatter = new Intl.NumberFormat("pt-BR", {
 });
 
 export function ProductDetails({ product }: { product: Product }) {
+  const titleId = `product-${product.id}`;
+
   return (
     <section
-      aria-labelledby="product-name"
+      aria-labelledby={titleId}
       className="grid gap-8 md:grid-cols-2 md:items-center lg:gap-12"
     >
       <ProductImage src={product.imageUrl} name={product.name} eager />
 
       <div className="min-w-0">
         <h1
-          id="product-name"
+          id={titleId}
           className="font-heading text-3xl font-medium tracking-tight text-foreground wrap-anywhere sm:text-4xl"
         >
           {product.name}
