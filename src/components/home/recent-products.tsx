@@ -4,12 +4,13 @@ import { connection } from "next/server";
 
 import { ProductCard } from "@/components/products/product-card";
 import { ProductGrid } from "@/components/products/product-grid";
+import { isShowcase } from "@/config/site";
 import { listProducts } from "@/server/products/list-products";
 
 /** Fetches on each visit, so it must be rendered inside a `<Suspense>`. */
 export async function RecentProducts({ count }: { count: number }) {
   // Never during the build (CI has no database).
-  await connection();
+  if (!isShowcase) await connection();
 
   const page = await listProducts(null, count).catch((error) => {
     console.error("[home]", error);
