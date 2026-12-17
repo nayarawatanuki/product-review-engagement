@@ -18,6 +18,7 @@ O Laço é uma plataforma de avaliação de produtos. Qualquer pessoa consulta o
 - [Funcionalidades](#-funcionalidades)
 - [Rodar o projeto](#-rodar-o-projeto)
 - [Automação com n8n](#-automação-com-n8n)
+- [Resumo com IA](#-resumo-com-ia)
 - [Como o projeto funciona](#️-como-o-projeto-funciona)
 - [Segurança](#-segurança)
 - [Acessibilidade](#-acessibilidade)
@@ -33,7 +34,7 @@ O Laço é uma plataforma de avaliação de produtos. Qualquer pessoa consulta o
 | Página inicial, lista de produtos e detalhes | ✅ Pronta |
 | Avaliações com nota e comentário | ✅ Pronta |
 | Importação de produtos com n8n | ✅ Pronta, em ambiente local |
-| Resumo das avaliações com IA (Mastra) | ⏳ Próxima etapa |
+| Resumo das avaliações com IA (Mastra) | ✅ Pronto, em ambiente local |
 | Publicação na Vercel | ⏳ Pendente |
 
 O andamento detalhado fica na [issue #1](https://github.com/nayarawatanuki/product-review-engagement/issues/1).
@@ -45,7 +46,7 @@ O andamento detalhado fica na [issue #1](https://github.com/nayarawatanuki/produ
 | --- | --- |
 | `/` | Apresentação, totais reais contados no banco e os três produtos mais recentes |
 | `/products` | Todos os produtos, do mais recente ao mais antigo, com carregamento contínuo |
-| `/products/[id]` | Dados do produto, nota média, avaliações e formulário para avaliar |
+| `/products/[id]` | Dados do produto, nota média, resumo feito por IA, avaliações e formulário para avaliar |
 | `/auth/sign-up` | Criação de conta |
 | `/auth/sign-in` | Acesso à conta |
 
@@ -76,6 +77,7 @@ O andamento detalhado fica na [issue #1](https://github.com/nayarawatanuki/produ
    | `SUPABASE_SECRET_KEY` | Chave secreta, usada só no servidor |
    | `SESSION_SECRET` | Assina o cookie de sessão. Gere com `openssl rand -base64 32` |
    | `PRODUCTS_ADMIN_KEY` | Protege o cadastro de produtos. Opcional em desenvolvimento, necessária em produção |
+   | `GROQ_API_KEY` | Gera os resumos com IA. Opcional: sem ela, a plataforma funciona sem novos resumos. Crie em [console.groq.com](https://console.groq.com/keys) |
 
    Nenhuma delas pode ter o prefixo `NEXT_PUBLIC_`, que as enviaria ao navegador.
 
@@ -128,6 +130,20 @@ O n8n roda em um container, onde `localhost` é o próprio container. Por isso, 
 A instalação, as diferenças em relação à aula e os limites estão no [guia do n8n](n8n/README.md). A leitura da página da Amazon serve para estudo. Para uso comercial, o caminho é a API oficial de afiliados.
 
 
+
+## 🪄 Resumo com IA
+
+Cada nova avaliação atualiza um resumo curto na página do produto, identificado como conteúdo gerado por IA.
+
+1. **A avaliação é publicada.** A resposta sai na hora, sem esperar pela IA.
+2. **O agente lê as avaliações.** Ele recebe só notas e comentários, dos mais recentes aos mais antigos, até um limite de tamanho. O nome e o e-mail da conta não são enviados.
+3. **O resumo é salvo no produto.** Visitar a página não chama a IA. Para quem acabou de avaliar, a página se atualiza sozinha alguns segundos depois.
+
+Se a IA falhar, a avaliação é publicada do mesmo jeito, e o resumo anterior continua na página. A próxima avaliação do produto tenta de novo.
+
+O agente usa o [Mastra](https://mastra.ai) com o modelo aberto `gpt-oss-120b`, da OpenAI, hospedado no [Groq](https://groq.com). A aula usa o `gpt-4o-mini`, que a OpenAI [desliga em 14 de janeiro de 2027](https://developers.openai.com/api/docs/deprecations).
+
+
 ## 🏗️ Como o projeto funciona
 
 | Camada | Tecnologias |
@@ -135,6 +151,7 @@ A instalação, as diferenças em relação à aula e os limites estão no [guia
 | Interface | Next.js 16, React 19, Tailwind CSS 4, shadcn/ui, React Hook Form e React Query |
 | API | tRPC e Route Handlers do Next.js, com validação em Zod |
 | Banco de dados | PostgreSQL no Supabase |
+| Inteligência artificial | Mastra e `gpt-oss-120b`, pelo Groq |
 | Automação | n8n |
 | Qualidade | TypeScript, Biome, GitHub Actions, CodeQL e Dependabot |
 
@@ -156,7 +173,7 @@ Todos os endereços começam com `/api/v1`.
 | Tabela | Conteúdo |
 | --- | --- |
 | `accounts` | Contas, com a senha protegida por hash |
-| `products` | Produtos e nota média |
+| `products` | Produtos, nota média e resumo feito por IA |
 | `products_feedbacks` | Avaliações de cada produto |
 | `sessions` | Sessões ativas |
 | `rate_limits` | Contagem de tentativas de acesso e de cadastro |
@@ -173,6 +190,7 @@ src/
   app/         Páginas e endpoints
   components/  Componentes da interface
   lib/         Validações usadas no cliente e no servidor
+  mastra/      Agente de IA
   server/      Regras de negócio, sessão e acesso ao banco
   styles/      Tokens do tema
 ```
@@ -187,6 +205,7 @@ src/
 - **Requisições de outros sites:** envios `POST` vindos de outra origem no navegador são recusados.
 - **Banco fechado:** só o servidor lê e altera as tabelas.
 - **Cadastro de produtos:** aberto em desenvolvimento e fechado em produção, a menos que a requisição traga a chave no header `x-admin-key`.
+- **Comentários e IA:** o agente trata comentários como conteúdo, não como instruções, e não tem ferramentas. Isso reduz o risco de manipulação, mas não o elimina, por isso a página avisa que o resumo pode conter erros.
 
 
 ## ♿ Acessibilidade
@@ -213,6 +232,7 @@ Cada funcionalidade passa por quatro etapas:
 | Acesso à conta | [sign-in](specs/sign-in.md) | [sign-in](plans/sign-in.md) |
 | Página inicial e produtos | [home](specs/home.md) | [home](plans/home.md) |
 | Avaliações | [feedback](specs/feedback.md) | [feedback](plans/feedback.md) |
+| Resumo com IA | [ai-summary](specs/ai-summary.md) | [ai-summary](plans/ai-summary.md) |
 
 
 ## 🤖 Como usei IA
