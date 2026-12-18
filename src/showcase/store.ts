@@ -72,8 +72,9 @@ function subscribe(notify: () => void) {
   };
 }
 
+/** Sending the name again, such as from another tab, keeps the reviews. */
 export const startVisit = (firstName: string) =>
-  save({ firstName, feedbacks: [] });
+  save({ firstName, feedbacks: parse(read())?.feedbacks ?? [] });
 
 export const endVisit = () => save(null);
 
