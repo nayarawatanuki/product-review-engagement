@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { createProductInputSchema } from "@/lib/validation/product";
 import { handleTRPCRequest } from "@/server/api/handle-trpc-request";
+import { rejectCrossSite } from "@/server/api/reject-cross-site";
 import { canCreateProducts } from "@/server/products/can-create-products";
 import { createProduct } from "@/server/products/create-product";
 
@@ -10,6 +11,11 @@ import { createProduct } from "@/server/products/create-product";
 export { handleTRPCRequest as GET };
 
 export async function POST(req: Request) {
+  // Without a key, any page open in the browser could add products through the
+  // local server, where the endpoint is open.
+  const rejection = rejectCrossSite(req);
+  if (rejection) return rejection;
+
   try {
     if (!canCreateProducts(req.headers.get("x-admin-key"))) {
       return Response.json(
