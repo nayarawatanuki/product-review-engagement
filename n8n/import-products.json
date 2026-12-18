@@ -123,11 +123,24 @@
       }
     },
     {
+      "id": "loop",
+      "name": "Um por vez",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [1320, 0],
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "notes": "Uma nova tentativa repete o nó de cadastro com todos os itens que ele recebeu. Com um por vez, os já cadastrados não são enviados de novo.",
+      "notesInFlow": false
+    },
+    {
       "id": "create",
       "name": "Cadastrar no Laço",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [1320, 0],
+      "position": [1540, 100],
       "parameters": {
         "method": "POST",
         "url": "http://host.docker.internal:3000/api/v1/products",
@@ -148,18 +161,22 @@
             }
           ]
         },
-        "options": {
-          "batching": {
-            "batch": {
-              "batchSize": 5,
-              "batchInterval": 500
-            }
-          }
-        }
+        "options": {}
       },
       "retryOnFail": true,
       "maxTries": 3,
-      "waitBetweenTries": 5000
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "report",
+      "name": "Conferir cadastros",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1540, -100],
+      "parameters": {
+        "jsCode": "// A failed product does not stop the others, so the failure is reported here.\nconst failures = $input.all().filter(({ json }) => json.error);\n\nif (failures.length > 0) {\n  throw new Error(`Produtos não cadastrados: ${failures.length}. Veja os erros no nó \"Cadastrar no Laço\".`);\n}\n\nreturn $input.all();\n"
+      }
     }
   ],
   "connections": {
@@ -222,7 +239,36 @@
       "main": [
         [
           {
+            "node": "Um por vez",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Um por vez": {
+      "main": [
+        [
+          {
+            "node": "Conferir cadastros",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
             "node": "Cadastrar no Laço",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cadastrar no Laço": {
+      "main": [
+        [
+          {
+            "node": "Um por vez",
             "type": "main",
             "index": 0
           }
