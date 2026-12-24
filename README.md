@@ -157,6 +157,7 @@ A plataforma roda na [Vercel](https://product-review-engagement.vercel.app). Cad
 - **Variáveis:** ficam só no projeto da Vercel. A `SESSION_SECRET` de produção é diferente da usada em desenvolvimento.
 - **Cadastro de produtos:** fechado no endereço público, porque a `PRODUCTS_ADMIN_KEY` não foi configurada lá. O n8n roda localmente e grava pelo Laço local, no mesmo banco.
 - **Banco compartilhado:** produção, revisão e desenvolvimento usam o mesmo banco. Uma avaliação feita em qualquer um deles aparece em todos.
+- **Banco ativo:** o plano Free do Supabase pausa o projeto depois de uma semana com pouca atividade. O workflow `Keep database active` abre a página inicial três vezes por dia, o que consulta os produtos recentes, e falha se eles não carregarem. Em repositório público, o GitHub desliga workflows agendados depois de 60 dias sem atividade no repositório. Se isso acontecer, reative-o na aba **Actions**.
 
 ### Vitrine no GitHub Pages
 
